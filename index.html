@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>중1 영어 단어장</title>
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-text: #ffffff;
+      --ok-bg: #ecfdf5;
+      --ok-border: #047857;
+      --warn-bg: #fffbeb;
+      --warn-border: #b45309;
+      --danger: #b91c1c;
+      --focus: #d97706;
+      --badge-bg: #eff6ff;
+      --badge-text: #1e3a8a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--primary);
+      color: var(--primary-text);
+      padding: 12px 16px;
+      font-weight: 700;
+      text-decoration: none;
+      z-index: 1000;
+    }
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+      outline: 3px solid var(--focus);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    h1 { margin: 0 0 6px; font-size: 1.75rem; }
+    h2 { margin: 0 0 12px; font-size: 1.3rem; }
+    h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    p { margin: 0 0 10px; }
+    .muted { color: var(--muted); font-size: 0.94rem; }
+
+    .status-box {
+      padding: 12px 14px;
+      border-radius: 8px;
+      border-left: 5px solid var(--primary);
+      background: var(--badge-bg);
+      margin-bottom: 16px;
+    }
+    .status-box.ok { border-left-color: var(--ok-border); background: var(--ok-bg); }
+    .status-box.warn { border-left-color: var(--warn-border); background: var(--warn-bg); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      flex: 1 1 180px;
+      min-height: 46px;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .inline-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+    }
+    input[type="checkbox"], input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    button {
+      min-height: 44px;
+      padding: 10px 14px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      font-family: inherit;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) { background: #eef2ff; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-ok {
+      background: #047857;
+      border-color: #047857;
+      color: #ffffff;
+    }
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid #bfdbfe;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+
+    .flash-word {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 8px 0 12px;
+      word-break: break-word;
+    }
+
+    .detail-box {
+      border-top: 1px solid var(--border);
+      margin-top: 14px;
+      padding-top: 14px;
+      white-space: pre-line;
+    }
+
+    .vocab-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+    }
+    .vocab-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: var(--surface);
+    }
+    .vocab-item.is-active {
+      border: 2px solid var(--primary);
+      background: #f8fbff;
+    }
+    .multiline { white-space: pre-line; }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-bottom: 8px;
+      white-space: pre-line;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-weight: 700;
+      padding: 6px 0;
+    }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 바로 이동</a>
+
+  <div class="container">
+    <header>
+      <h1>중1 영어 단어장</h1>
+      <p class="muted">1과~8과 및 SL(Special Lesson) 전체 266단어. 수업 준비와 혼자 공부하기용 접근성 단어장입니다.</p>
+    </header>
+
+    <main id="main-content">
+      <div id="status" class="status-box" role="status" aria-live="polite" aria-atomic="true">
+        단원을 선택해 바로 학습을 시작하세요. 기본 음성으로 즉시 들을 수 있으며, 원하면 아래 음성 설정에서 구글 클라우드 TTS를 연결할 수 있습니다.
+      </div>
+
+      <section class="card" aria-labelledby="filter-heading">
+        <h2 id="filter-heading">단원 및 학습 범위</h2>
+        <div class="grid">
+          <div>
+            <label for="lesson-select">단원 선택</label>
+            <select id="lesson-select">
+              <option value="ALL">전체 (266개)</option>
+              <option value="1">1과</option>
+              <option value="2">2과</option>
+              <option value="3">3과</option>
+              <option value="4">4과</option>
+              <option value="5">5과</option>
+              <option value="6">6과</option>
+              <option value="7">7과</option>
+              <option value="8">8과</option>
+              <option value="SL">SL (Special Lesson)</option>
+            </select>
+          </div>
+          <div>
+            <label for="state-filter">학습 상태</label>
+            <select id="state-filter">
+              <option value="ALL">전체 보기</option>
+              <option value="REVIEW">다시 보기·미학습만</option>
+              <option value="KNOWN">외웠음 표시만</option>
+              <option value="STAR">즐겨찾기만</option>
+            </select>
+          </div>
+          <div>
+            <label for="search-input">단어·뜻 검색</label>
+            <input type="text" id="search-input" placeholder="예: smart, 정직, 창의">
+          </div>
+        </div>
+        <p id="progress-summary" class="muted" style="margin-top: 10px;"></p>
+      </section>
+
+      <div class="tablist" role="tablist" aria-label="학습 모드 선택">
+        <button type="button" class="tab-btn" id="tab-card" role="tab" aria-selected="true" aria-controls="panel-card">플래시카드 학습</button>
+        <button type="button" class="tab-btn" id="tab-list" role="tab" aria-selected="false" aria-controls="panel-list" tabindex="-1">목록·연속 듣기</button>
+        <button type="button" class="tab-btn" id="tab-quiz" role="tab" aria-selected="false" aria-controls="panel-quiz" tabindex="-1">확인 퀴즈</button>
+      </div>
+
+      <section id="panel-card" role="tabpanel" aria-labelledby="tab-card" class="card">
+        <h2>플래시카드 학습</h2>
+        <p class="muted">단축키(입력 칸 밖에서): 숫자 1 영어 듣기, 2 뜻 보기/숨기기, 3 예문 듣기, 왼쪽/오른쪽 화살표 이전/다음 카드</p>
+        <div id="card-empty" hidden>
+          <p>현재 조건에 맞는 단어가 없습니다. 단원이나 학습 상태 필터를 바꿔 보세요.</p>
+        </div>
+        <div id="card-body">
+          <div id="card-badges"></div>
+          <div id="card-word" class="flash-word"></div>
+          <div class="actions">
+            <button type="button" id="btn-card-speak-word" class="btn-primary">영어 단어 듣기</button>
+            <button type="button" id="btn-card-toggle-detail" aria-expanded="false">뜻·예문 보기</button>
+            <button type="button" id="btn-card-speak-example">예문 듣기</button>
+            <button type="button" id="btn-card-speak-all">단어·뜻·예문 모두 듣기</button>
+          </div>
+          <div id="card-detail" class="detail-box" hidden>
+            <p><strong>한국어 뜻:</strong> <span id="card-kor"></span></p>
+            <p><strong>영영풀이:</strong> <span id="card-eng"></span></p>
+            <p><strong>예문:</strong> <span id="card-ex"></span></p>
+            <p><strong>예문 해석:</strong> <span id="card-ex-kor"></span></p>
+          </div>
+          <div class="actions" style="margin-top: 16px;">
+            <button type="button" id="btn-card-known" class="btn-ok">외웠음 표시</button>
+            <button type="button" id="btn-card-review">다시 보기 표시</button>
+            <button type="button" id="btn-card-star">즐겨찾기</button>
+          </div>
+          <div class="actions" style="margin-top: 14px;">
+            <button type="button" id="btn-card-prev">이전 단어</button>
+            <button type="button" id="btn-card-next" class="btn-primary">다음 단어</button>
+            <button type="button" id="btn-card-shuffle">순서 섞기</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-list" role="tabpanel" aria-labelledby="tab-list" class="card" hidden>
+        <h2>목록 및 연속 듣기</h2>
+        <p class="muted">선택한 범위의 단어를 귀로만 쭉 들을 수 있습니다.</p>
+        <div class="actions">
+          <button type="button" id="btn-auto-start" class="btn-primary">연속 듣기 시작</button>
+          <button type="button" id="btn-auto-stop" disabled>연속 듣기 정지</button>
+          <label class="inline-label">
+            <input type="checkbox" id="chk-auto-kor" checked> 한국어 뜻 포함
+          </label>
+          <label class="inline-label">
+            <input type="checkbox" id="chk-auto-ex" checked> 예문 포함
+          </label>
+          <label class="inline-label">
+            <input type="checkbox" id="chk-auto-ex-kor"> 예문 해석 포함
+          </label>
+        </div>
+        <ul id="vocab-list" class="vocab-list"></ul>
+      </section>
+
+      <section id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" class="card" hidden>
+        <h2>확인 퀴즈 (4지선다)</h2>
+        <div class="grid">
+          <div>
+            <label for="quiz-type">문제 유형</label>
+            <select id="quiz-type">
+              <option value="eng-to-kor">영어 단어 보고 한국어 뜻 고르기</option>
+              <option value="kor-to-eng">한국어 뜻 보고 영어 단어 고르기</option>
+            </select>
+          </div>
+          <div>
+            <label for="quiz-count">문항 수</label>
+            <select id="quiz-count">
+              <option value="5">5문항</option>
+              <option value="10" selected>10문항</option>
+              <option value="20">20문항</option>
+              <option value="ALL">현재 범위 전체</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" id="btn-quiz-start" class="btn-primary">새 퀴즈 시작</button>
+          <button type="button" id="btn-quiz-retry-wrong" hidden>틀린 문제만 다시 풀기</button>
+        </div>
+        <div id="quiz-area" style="margin-top: 16px;" hidden>
+          <p id="quiz-progress" class="muted"></p>
+          <h3 id="quiz-question" class="multiline"></h3>
+          <div class="actions" style="margin-bottom: 10px;">
+            <button type="button" id="btn-quiz-speak">문제 음성 듣기</button>
+          </div>
+          <div id="quiz-options"></div>
+          <div id="quiz-feedback" class="status-box" role="status" aria-live="polite" hidden></div>
+          <div class="actions">
+            <button type="button" id="btn-quiz-next" class="btn-primary" hidden>다음 문제</button>
+          </div>
+        </div>
+        <div id="quiz-result" class="detail-box" hidden></div>
+      </section>
+
+      <section class="card" aria-labelledby="voice-heading">
+        <details>
+          <summary id="voice-heading">음성 설정 (기본 브라우저 음성 / 구글 클라우드 TTS 선택)</summary>
+          <div class="grid" style="margin-top: 12px;">
+            <div>
+              <label for="tts-engine">음성 방식</label>
+              <select id="tts-engine">
+                <option value="browser">브라우저 기본 음성 (API 키 불필요)</option>
+                <option value="google">구글 클라우드 TTS (고품질 API 키 사용)</option>
+                <option value="gemini">Gemini-TTS (Google AI Studio API 키 사용)</option>
+              </select>
+            </div>
+            <div>
+              <label for="tts-rate">말하기 속도 (0.6 ~ 1.5, 기본 1.0)</label>
+              <input type="number" id="tts-rate" min="0.6" max="1.5" step="0.05" value="1.0">
+            </div>
+          </div>
+
+          <div id="browser-voice-settings" class="grid" style="margin-top: 12px;">
+            <div>
+              <label for="browser-en-voice">영어 음성</label>
+              <select id="browser-en-voice"></select>
+            </div>
+            <div>
+              <label for="browser-ko-voice">한국어 음성</label>
+              <select id="browser-ko-voice"></select>
+            </div>
+          </div>
+
+          <div id="google-voice-settings" style="margin-top: 12px;" hidden>
+            <div class="grid">
+              <div>
+                <label for="google-api-key">구글 클라우드 API 키</label>
+                <input type="password" id="google-api-key" autocomplete="off" placeholder="AIza... 입력">
+              </div>
+              <div>
+                <label for="google-en-voice">영어 목소리 이름</label>
+                <input type="text" id="google-en-voice" value="en-US-Chirp3-HD-Leda">
+              </div>
+              <div>
+                <label for="google-ko-voice">한국어 목소리 이름</label>
+                <input type="text" id="google-ko-voice" value="ko-KR-Chirp3-HD-Leda">
+              </div>
+            </div>
+            <p class="helper">기본 속도: 영어 0.9배속, 한국어 1.1배속. audio 폴더에 미리 만든 MP3가 있으면 API 없이 오프라인으로 바로 재생합니다.</p>
+            <div class="actions">
+              <label class="inline-label">
+                <input type="checkbox" id="chk-save-key">
+                이 브라우저에 구글 클라우드 API 키 저장 (개인 PC에서만 권장)
+              </label>
+            </div>
+          </div>
+
+          <div id="gemini-voice-settings" style="margin-top: 12px;" hidden>
+            <p class="muted">무료 등급은 분당·일일 요청 제한이 있어 연속 듣기보다 단어 몇 개 테스트용으로 알맞습니다.</p>
+            <div class="grid">
+              <div>
+                <label for="gemini-api-key">Gemini API 키 (Google AI Studio)</label>
+                <input type="password" id="gemini-api-key" autocomplete="off" placeholder="AIza... 입력">
+              </div>
+              <div>
+                <label for="gemini-model">모델 이름</label>
+                <input type="text" id="gemini-model" value="gemini-2.5-flash-preview-tts" placeholder="예: gemini-2.5-flash-preview-tts">
+              </div>
+              <div>
+                <label for="gemini-en-voice">영어 목소리</label>
+                <select id="gemini-en-voice"></select>
+              </div>
+              <div>
+                <label for="gemini-ko-voice">한국어 목소리</label>
+                <select id="gemini-ko-voice"></select>
+              </div>
+            </div>
+            <div style="margin-top: 10px;">
+              <label for="gemini-style">말투 지시 (선택 사항)</label>
+              <input type="text" id="gemini-style" value="또렷하고 자연스러운 선생님 말투로 읽어 주세요.">
+            </div>
+            <div class="actions">
+              <label class="inline-label">
+                <input type="checkbox" id="chk-save-gemini-key">
+                이 브라우저에 Gemini API 키 저장 (개인 PC에서만 권장)
+              </label>
+            </div>
+          </div>
+
+          <div class="actions" style="margin-top: 12px;">
+            <button type="button" id="btn-test-voice">음성 테스트</button>
+            <button type="button" id="btn-stop-voice">소리 멈추기</button>
+          </div>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="reset-heading">
+        <h2 id="reset-heading">학습 기록 저장 및 초기화</h2>
+        <p class="muted">외웠음·다시 보기·즐겨찾기 기록은 현재 브라우저의 로컬 저장소(localStorage)에만 저장됩니다.</p>
+        <div class="actions">
+          <button type="button" id="btn-reset-progress" class="btn-danger">학습 기록 모두 초기화</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const VOCAB = [
+        {id:"1-1",g:1,l:"1",n:1,w:"character",k:"(명) 등장인물",e:"n. a person in a story, play, or movie",x:"Who is your favorite cartoon character?",xk:"당신이 가장 좋아하는 만화 캐릭터는 누구인가요?"},
+        {id:"1-2",g:1,l:"1",n:2,w:"conversation",k:"(명) 대화",e:"n. a talk between people",x:"We have conversations in English.",xk:"우리는 영어로 대화를 한다."},
+        {id:"1-3",g:1,l:"1",n:3,w:"cotton candy",k:"(명) 솜사탕",e:"n. a candy made of soft, tiny bits of melted sugar spun around a stick or paper cone",x:"Emily eats cotton candy every Sunday.",xk:"Emily는 일요일마다 솜사탕을 먹는다."},
+        {id:"1-4",g:1,l:"1",n:4,w:"creative",k:"(형) 창의적인",e:"a. able to make or do something new or with imagination",x:"He has a lot of creative ideas.",xk:"그는 많은 창의적인 아이디어를 가지고 있다."},
+        {id:"1-5",g:1,l:"1",n:5,w:"easily",k:"(부) 쉽게",e:"ad. without effort, pain, or trouble",x:"She learns new words easily.",xk:"그녀는 새로운 단어를 쉽게 배운다."},
+        {id:"1-6",g:1,l:"1",n:6,w:"enjoy",k:"(동) 즐기다",e:"v. to get pleasure from something",x:"Many people enjoy the magic show.",xk:"많은 사람들은 그 마술 공연을 즐긴다."},
+        {id:"1-7",g:1,l:"1",n:7,w:"a lot",k:"많이",e:"very much",x:"Tom likes Korean food a lot.",xk:"Tom은 한국 음식을 많이 좋아한다."},
+        {id:"1-8",g:1,l:"1",n:8,w:"patient",k:"(형) 참을성 있는",e:"a. able to stand trouble or pain without complaining",x:"Ms. Kim is a very patient teacher.",xk:"김 선생님은 매우 참을성이 있는 선생님이다."},
+        {id:"1-9",g:1,l:"1",n:9,w:"perfect",k:"(형) 완벽한, 완전한",e:"a. not having any mistakes, faults, or damage",x:"It is a perfect day for a picnic.",xk:"소풍가기에 완벽한 날이다."},
+        {id:"1-10",g:1,l:"1",n:10,w:"poster",k:"(명) 포스터",e:"n. a sign made of paper or cardboard that is used for advertising, displaying information, or for decoration",x:"This poster is about the book festival.",xk:"이 포스터는 도서 축제에 관한 것이다."},
+        {id:"1-11",g:1,l:"1",n:11,w:"really",k:"(부) 정말로, 아주",e:"ad. very",x:"This bag is really cheap!",xk:"이 가방은 정말 싸다!"},
+        {id:"1-12",g:1,l:"1",n:12,w:"share",k:"(동) 공유하다, 나누다",e:"v. to have or use something with other people",x:"We share ideas at meetings.",xk:"우리는 회의에서 생각을 공유한다."},
+        {id:"1-13",g:1,l:"1",n:13,w:"smart",k:"(형) 똑똑한, 영리한",e:"a. very good at learning or thinking about things",x:"Dolphins are very smart.",xk:"돌고래는 매우 똑똑하다."},
+        {id:"1-14",g:1,l:"1",n:14,w:"subject",k:"(명) 과목",e:"n. an area of knowledge that you study at a school",x:"My favorite subject is English.",xk:"내가 가장 좋아하는 과목은 영어이다."},
+        {id:"1-15",g:1,l:"1",n:15,w:"sweet",k:"(형) 달콤한; 상냥한\n(명) 단것, 사탕 및 초콜릿류",e:"a. 1. having a taste like sugar 2. kind, gentle, and friendly\nn. a small piece of sweet food made of sugar or chocolate",x:"a. This cake is sweet.\nn. My sister likes sweets.",xk:"이 케이크는 달다.\n내 여동생은 단것을 좋아한다."},
+        {id:"1-16",g:1,l:"1",n:16,w:"in harmony with",k:"~와 조화하여, 협조하여",e:"being in agreement",x:"They live in harmony with nature.",xk:"그들은 자연과 조화를 이루며 산다."},
+        {id:"1-17",g:1,l:"1",n:17,w:"horror",k:"(명) 공포",e:"n. a feeling of great shock or fear",x:"My dad doesn't like horror movies.",xk:"아빠는 공포 영화를 좋아하지 않으신다."},
+        {id:"1-18",g:1,l:"1",n:18,w:"cartoon",k:"(명) 만화",e:"n. a set of drawings that tell a funny story, especially in a newspaper or magazine",x:"Jin watches cartoons after dinner.",xk:"Jin은 저녁 식사 후에 만화를 본다."},
+        {id:"1-19",g:1,l:"1",n:19,w:"friendly",k:"(형) 친절한",e:"a. kind and helpful",x:"My classmates are friendly to me.",xk:"내 학급 친구들은 나에게 친절하다."},
+        {id:"1-20",g:1,l:"1",n:20,w:"honeybee",k:"(명) 꿀벌",e:"n. a bee that makes honey",x:"Honeybees fly from flower to flower.",xk:"꿀벌은 꽃에서 꽃으로 날아다닌다."},
+        {id:"1-21",g:1,l:"1",n:21,w:"liar",k:"(명) 거짓말쟁이",e:"n. a person who tells lies instead of the truth",x:"I don't trust a liar like Pinocchio.",xk:"나는 피노키오 같은 거짓말쟁이를 믿지 않는다."},
+        {id:"1-22",g:1,l:"1",n:22,w:"turtle",k:"(명) 바다거북",e:"n. a large reptile with a hard round shell that lives in the sea",x:"Turtles have a hard shell.",xk:"바다거북은 딱딱한 껍질이 있다."},
+        {id:"1-23",g:1,l:"1",n:23,w:"thought",k:"(명) 생각",e:"n. something that you think of, remember, or realize",x:"People share their thoughts online.",xk:"사람들은 자신의 생각을 온라인으로 공유한다."},
+        {id:"1-24",g:1,l:"1",n:24,w:"interesting",k:"(형) 재미있는, 흥미로운",e:"a. attracting your attention because it is special, exciting or unusual",x:"This book is interesting.",xk:"이 책은 재미있다."},
+        {id:"1-25",g:1,l:"1",n:25,w:"active",k:"(형) 활동적인",e:"a. characterized by energetic work or participation",x:"He is old but active.",xk:"그는 나이가 많지만 활동적이다."},
+        {id:"1-26",g:1,l:"1",n:26,w:"other",k:"(대) 다른 사람[것]",e:"pron. a different or additional one",x:"I need help from others.",xk:"나는 다른 사람들로부터 도움이 필요하다."},
+        {id:"1-27",g:1,l:"1",n:27,w:"spy",k:"(명) 스파이, 첩자",e:"n. one who keeps secret watch on a person or thing to obtain information",x:"One man in this group is a spy.",xk:"이 그룹에 있는 한 사람은 스파이다."},
+        {id:"1-28",g:1,l:"1",n:28,w:"then",k:"(부) 그다음에",e:"ad. next or after that",x:"Wash the tomatoes, and then cut them.",xk:"토마토를 씻어라, 그리고 그다음에 그것들을 잘라라."},
+        {id:"1-29",g:1,l:"1",n:29,w:"in common",k:"공통으로",e:"shared together",x:"They have nothing in common.",xk:"그들은 공통점이 하나도 없다."},
+
+        {id:"2-1",g:1,l:"2",n:1,w:"contest",k:"(명) 대회, 경연",e:"n. a competition in which people try to win something",x:"Only one person wins the contest.",xk:"오직 한 사람만이 대회에서 우승한다."},
+        {id:"2-2",g:1,l:"2",n:2,w:"dust",k:"(명) 흙먼지",e:"n. dry powder consisting of extremely small bits of earth or sand",x:"Look at the dust on the old books.",xk:"낡은 책 위에 먼지를 봐라."},
+        {id:"2-3",g:1,l:"2",n:3,w:"even",k:"(부) ~까지도, ~조차, ~마저",e:"ad. used to emphasize something unexpected or surprising",x:"Even a child knows the answer.",xk:"어린이조차도 그 답을 안다."},
+        {id:"2-4",g:1,l:"2",n:4,w:"excited",k:"(형) 흥분한, 들뜬, 신난",e:"a. feeling or showing happiness and enthusiasm",x:"I am very excited about the trip.",xk:"나는 여행이 정말 기대된다."},
+        {id:"2-5",g:1,l:"2",n:5,w:"follow",k:"(동) 뒤따르다, 따라가다",e:"v. to go or come after or behind someone or something",x:"Follow me into the kitchen.",xk:"부엌으로 나를 따라와."},
+        {id:"2-6",g:1,l:"2",n:6,w:"plant",k:"(명) 식물\n(동) 심다",e:"n. a living thing that has leaves and roots and grows in earth, especially one that is smaller than a tree\nv. to put plants or seeds in the ground to grow",x:"n. Please water the plants every day.\nv. They will plant a big tree in the field.",xk:"(명) 매일 식물에 물을 주세요.\n(동) 그들은 들판에 큰 나무를 심을 것이다."},
+        {id:"2-7",g:1,l:"2",n:7,w:"poem",k:"(명) 시",e:"n. a piece of writing that expresses emotions, experiences, and ideas, especially in short lines using words that rhyme",x:"He is reading a poem.",xk:"그는 시 한 편을 읽고 있다."},
+        {id:"2-8",g:1,l:"2",n:8,w:"practice",k:"(동) 연습하다",e:"v. to do an activity or train regularly so that you can improve your skill",x:"The team is practicing for their big game.",xk:"그 팀은 큰 경기를 위해 연습하는 중이다."},
+        {id:"2-9",g:1,l:"2",n:9,w:"prepare",k:"(동) 준비하다",e:"v. to make plans or arrangements for something that will happen in the future",x:"We are preparing for a picnic.",xk:"우리는 소풍을 준비하고 있다."},
+        {id:"2-10",g:1,l:"2",n:10,w:"prize",k:"(명) 상, 상품",e:"n. an award for the winner in a contest",x:"The winner gets a prize.",xk:"우승자는 상을 받는다."},
+        {id:"2-11",g:1,l:"2",n:11,w:"raise",k:"(동) 들어 올리다, 올리다",e:"v. to move or lift something to a higher position, place, or level",x:"Please raise your hand.",xk:"손을 들어 주세요."},
+        {id:"2-12",g:1,l:"2",n:12,w:"ride",k:"(동) (자전거·오토바이)를 타다",e:"v. to travel on a bicycle or motorbike",x:"Let's go out and ride a bike.",xk:"나가서 자전거를 타자."},
+        {id:"2-13",g:1,l:"2",n:13,w:"section",k:"(명) 구역",e:"n. one of the parts that something such as an object or place is divided into",x:"He is looking for the book in the history section.",xk:"그는 역사서 구역에서 책을 찾고 있다."},
+        {id:"2-14",g:1,l:"2",n:14,w:"soon",k:"(부) 곧, 금방",e:"ad. in a short time from now",x:"I’ll be back soon!",xk:"나는 곧 돌아올 거야!"},
+        {id:"2-15",g:1,l:"2",n:15,w:"special",k:"(형) 특별한, 특수한",e:"a. not ordinary or usual",x:"He is a very special friend to me.",xk:"그는 내게 아주 특별한 친구이다."},
+        {id:"2-16",g:1,l:"2",n:16,w:"stage",k:"(명) 무대",e:"n. the raised area in a theater which actors or singers stand on when they perform",x:"The actor is on the stage.",xk:"배우가 무대 위에 있다."},
+        {id:"2-17",g:1,l:"2",n:17,w:"through",k:"(전) ~을 통해",e:"prep. from one end or side of something/somebody to the other",x:"The boy throws the coin through the window.",xk:"그 소년은 창문을 통해 동전을 던진다."},
+        {id:"2-18",g:1,l:"2",n:18,w:"tour",k:"(명) 관광",e:"n. a visit to different parts of a place to get to know it better",x:"The next city tour begins at 2.",xk:"다음 관광은 두 시에 시작한다."},
+        {id:"2-19",g:1,l:"2",n:19,w:"gym",k:"(명) 체육관",e:"n. a room or hall with equipment for doing physical exercise, for example in a school",x:"Let's play basketball in the gym.",xk:"체육관에서 농구를 하자."},
+        {id:"2-20",g:1,l:"2",n:20,w:"tunnel",k:"(명) 터널, 굴",e:"n. a long passage under or through the ground, especially one made by people",x:"The bus is passing through a tunnel.",xk:"버스가 터널을 통과하고 있다."},
+        {id:"2-21",g:1,l:"2",n:21,w:"cafeteria",k:"(명) 구내식당",e:"n. a place such as a restaurant or a room in a school for getting and eating food",x:"I have lunch in the school cafeteria.",xk:"나는 학교 식당에서 점심을 먹는다."},
+        {id:"2-22",g:1,l:"2",n:22,w:"lettuce",k:"(명) 상추",e:"n. a plant with large, crisp leaves that can be eaten",x:"Wash the fresh lettuce.",xk:"신선한 상추를 씻어라."},
+        {id:"2-23",g:1,l:"2",n:23,w:"rock climbing",k:"암벽 등반",e:"the sport or activity of climbing steep rock surfaces",x:"My brother enjoys rock climbing.",xk:"내 남동생은 암벽 등반을 즐긴다."},
+        {id:"2-24",g:1,l:"2",n:24,w:"balloon",k:"(명) 풍선",e:"n. a thin usually rubber bag that becomes larger when it is filled with air or gas",x:"The balloons are flying into the sky.",xk:"풍선들이 하늘로 날아가고 있다."},
+        {id:"2-25",g:1,l:"2",n:25,w:"bubble",k:"(명) 거품",e:"n. a very light ball of air inside a thin layer of soap",x:"Let's take a bubble bath!",xk:"거품 목욕을 하자!"},
+        {id:"2-26",g:1,l:"2",n:26,w:"dolphin",k:"(명) 돌고래",e:"n. a sea mammal that is large, smooth, and grey, with a long, pointed mouth",x:"Dolphins can jump high out of the water.",xk:"돌고래는 물 밖으로 높이 점프할 수 있다."},
+        {id:"2-27",g:1,l:"2",n:27,w:"event",k:"(명) 행사",e:"n. something that happens, especially something important or unusual",x:"The event is on Thursday.",xk:"그 행사는 목요일에 있다."},
+        {id:"2-28",g:1,l:"2",n:28,w:"magic",k:"(명) 마술",e:"n. the use of special powers to make things happen that would usually be impossible",x:"The magic show is really fun.",xk:"마술 공연은 정말로 재미있다."},
+        {id:"2-29",g:1,l:"2",n:29,w:"novel",k:"(명) 소설",e:"n. a long written story usually about imaginary characters and events",x:"The novel is about friendship.",xk:"그 소설은 우정에 관한 것이다."},
+        {id:"2-30",g:1,l:"2",n:30,w:"zone",k:"(명) 지역",e:"n. an area that is different from other areas in a particular way",x:"He is driving in the school zone.",xk:"그는 어린이 보호 구역에서 운전하고 있다."},
+        {id:"2-31",g:1,l:"2",n:31,w:"chess",k:"(명) 체스",e:"n. a game played by two people on a square board, in which each player has 16 pieces that can be moved on the board in different ways",x:"They play chess every weekend.",xk:"그들은 주말마다 체스를 한다."},
+
+        {id:"3-1",g:1,l:"3",n:1,w:"climate",k:"(명) 기후",e:"n. the usual weather conditions in a place",x:"The city has a warm climate.",xk:"그 도시는 기후가 따뜻하다."},
+        {id:"3-2",g:1,l:"3",n:2,w:"recycle",k:"(동) 재활용하다",e:"v. to put used objects or materials through a special process so that they can be used again",x:"We should recycle plastics.",xk:"우리는 플라스틱을 재활용해야 한다."},
+        {id:"3-3",g:1,l:"3",n:3,w:"dirty",k:"(형) 더러운",e:"a. not clean",x:"Wash your dirty face.",xk:"너의 더러운 얼굴을 씻어라."},
+        {id:"3-4",g:1,l:"3",n:4,w:"dive",k:"(동) 잠수하다",e:"v. to swim under water using special equipment to help you breathe",x:"They will dive into the sea.",xk:"그들은 바다로 잠수할 것이다."},
+        {id:"3-5",g:1,l:"3",n:5,w:"effect",k:"(명) 영향, 결과",e:"n. something produced by a cause",x:"We don't know about the effect of climate change.",xk:"우리는 기후 변화의 영향에 대해 모른다."},
+        {id:"3-6",g:1,l:"3",n:6,w:"healthy",k:"(형) 건강한",e:"a. physically strong and not likely to become ill or weak",x:"My grandmother is old, but she is healthy.",xk:"우리 할머니는 나이가 많지만 건강하시다."},
+        {id:"3-7",g:1,l:"3",n:7,w:"information",k:"(명) 정보",e:"n. knowledge or facts that come from a source",x:"I'm looking for information about the festival.",xk:"나는 그 축제에 대한 정보를 찾고 있다."},
+        {id:"3-8",g:1,l:"3",n:8,w:"protect",k:"(동) 보호하다",e:"v. to keep someone or something safe from harm, damage, or illness",x:"I will protect you from danger.",xk:"나는 너를 위험으로부터 보호할 것이다."},
+        {id:"3-9",g:1,l:"3",n:9,w:"temperature",k:"(명) 온도",e:"n. the degree of heat or cold of an object or an environment",x:"The temperature goes down after sunset.",xk:"일몰 이후에 온도가 떨어진다."},
+        {id:"3-10",g:1,l:"3",n:10,w:"title",k:"(명) 제목",e:"n. the name of a book, film, play, piece of music, or other work of art",x:"What is the title of the movie?",xk:"그 영화 제목이 뭐죠?"},
+        {id:"3-11",g:1,l:"3",n:11,w:"difference",k:"(명) 차이, 다름",e:"n. the condition of being different from or not like",x:"I can’t see the difference between the twins.",xk:"나는 쌍둥이 간 차이점을 볼 수 없다."},
+        {id:"3-12",g:1,l:"3",n:12,w:"explore",k:"(동) 탐험하다",e:"v. to travel to or around an area or a country in order to learn about it",x:"He explores the Amazon.",xk:"그는 아마존을 탐험한다."},
+        {id:"3-13",g:1,l:"3",n:13,w:"original",k:"(형) 원래의",e:"a. existing or happening first, before other people or things",x:"What is the original meaning of the word?",xk:"그 단어의 원래 뜻은 무엇인가요?"},
+        {id:"3-14",g:1,l:"3",n:14,w:"cloth",k:"(명) 천, 옷감",e:"n. material used for making things such as clothes",x:"The cloth bag is very strong.",xk:"그 천 가방은 매우 튼튼하다."},
+        {id:"3-15",g:1,l:"3",n:15,w:"coral reef",k:"산호초",e:"a line of hard rocks formed by coral, found in warm sea water that is not very deep",x:"Many sea animals live in coral reefs.",xk:"많은 바다 생물들이 산호초에 산다."},
+        {id:"3-16",g:1,l:"3",n:16,w:"jellyfish",k:"(명) 해파리",e:"n. a water animal with a soft body shaped like a bell",x:"Jellyfish have no heart.",xk:"해파리는 심장이 없다."},
+        {id:"3-17",g:1,l:"3",n:17,w:"straw",k:"(명) 빨대",e:"n. a thin tube of plastic or paper that you drink a liquid through",x:"The boy is drinking milk through a straw.",xk:"그 소년은 빨대로 우유를 마시고 있다."},
+        {id:"3-18",g:1,l:"3",n:18,w:"sunscreen",k:"(명) 자외선 차단제",e:"n. a cream or oil that you rub into your skin to stop the sun from burning you",x:"I wear sunscreen every day.",xk:"나는 매일 자외선 차단제를 바른다."},
+        {id:"3-19",g:1,l:"3",n:19,w:"swimwear",k:"(명) 수영복",e:"n. clothing that you wear for swimming",x:"Let's change into our swimwear and go swimming.",xk:"수영복으로 갈아입고 수영하러 가자."},
+        {id:"3-20",g:1,l:"3",n:20,w:"post",k:"(동) (웹사이트에 정보, 사진을) 올리다",e:"v. to put a message or computer document on the Internet so that other people can see it",x:"I post pictures of dolphins on my blog.",xk:"나는 나의 블로그에 돌고래의 사진을 올렸다."},
+        {id:"3-22",g:1,l:"3",n:22,w:"cause",k:"(명) 원인",e:"n. a reason for producing an effect, result, or condition",x:"They will find out the cause of the fire.",xk:"그들은 화재의 원인을 찾아낼 것이다."},
+        {id:"3-23",g:1,l:"3",n:23,w:"island",k:"(명) 섬",e:"n. an area of land completely surrounded by water",x:"Jeju-do is an island in Korea.",xk:"제주도는 한국에 있는 섬이다."},
+        {id:"3-24",g:1,l:"3",n:24,w:"mess",k:"(명) 엉망, 지저분함",e:"n. a very dirty or untidy state or condition",x:"My room is a mess.",xk:"나의 방이 엉망이다."},
+        {id:"3-25",g:1,l:"3",n:25,w:"seat",k:"(명) 좌석",e:"n. the particular part of something on which one rests in sitting",x:"Please take your seat.",xk:"자리에 앉아 주세요."},
+        {id:"3-26",g:1,l:"3",n:26,w:"shower",k:"(명) 샤워",e:"n. the act of washing your body with a shower",x:"I will take a shower after the game.",xk:"나는 경기 후에 샤워를 할 것이다."},
+        {id:"3-27",g:1,l:"3",n:27,w:"stairs",k:"(명) 계단",e:"n. a set of steps that lead from one level of a building to another",x:"Don't run down the stairs.",xk:"계단을 뛰어 내려가지 마라."},
+        {id:"3-28",g:1,l:"3",n:28,w:"solution",k:"(명) 해결책",e:"n. something that is used or done to deal with and end a problem",x:"Let's find a solution together.",xk:"함께 해결책을 찾자."},
+        {id:"3-29a",g:1,l:"3",n:29,w:"promise",k:"(동) 약속하다",e:"v. to tell someone that you will certainly do or not do something",x:"I promise to help you.",xk:"나는 너를 도울 것을 약속할게."},
+        {id:"3-29b",g:1,l:"3",n:29,w:"trash",k:"(명) 쓰레기",e:"n. waste material or things that are no longer wanted or needed",x:"Can you pick up the trash?",xk:"쓰레기를 주워 주겠니?"},
+        {id:"3-30",g:1,l:"3",n:30,w:"dear",k:"(형) ~에게, ~께",e:"a. used at the beginning of a letter before the name of the person you are writing to",x:"Dear Mrs. Jones",xk:"Jones 선생님께"},
+        {id:"3-31",g:1,l:"3",n:31,w:"online",k:"(부) 온라인으로",e:"ad. using the internet; through a computer",x:"Many people read books online.",xk:"많은 사람들이 온라인으로 책을 읽는다."},
+
+        {id:"4-1",g:1,l:"4",n:1,w:"adventure",k:"(명) 모험",e:"n. a journey or activity that is dangerous or exciting",x:"Life is a big adventure.",xk:"삶은 하나의 큰 모험이다."},
+        {id:"4-2",g:1,l:"4",n:2,w:"amazing",k:"(형) 놀라운",e:"a. extremely surprising",x:"Her story was amazing.",xk:"그녀의 이야기는 놀라웠다."},
+        {id:"4-3",g:1,l:"4",n:3,w:"diary",k:"(명) 일기",e:"n. a daily record of a person's experiences and thoughts",x:"She wrote about her dreams in her diary.",xk:"그녀는 일기에 자신의 꿈에 대해 썼다."},
+        {id:"4-4",g:1,l:"4",n:4,w:"empty",k:"(형) 비어 있는, 빈",e:"a. having nothing inside",x:"The classroom was empty.",xk:"그 교실은 비어 있었다."},
+        {id:"4-5",g:1,l:"4",n:5,w:"hungry",k:"(형) 배고픈",e:"a. wanting or needing food",x:"They were so hungry this morning.",xk:"그들은 오늘 아침 몹시 배가 고팠다."},
+        {id:"4-6",g:1,l:"4",n:6,w:"laugh",k:"(동) 웃다",e:"v. to smile and make a happy sound with your voice",x:"The boy is laughing loudly.",xk:"그 소년은 크게 웃고 있다."},
+        {id:"4-7",g:1,l:"4",n:7,w:"past",k:"(명) 과거",e:"n. the time that has gone by",x:"We can learn from the mistakes of the past.",xk:"우리는 과거의 실수로부터 배울 수 있다."},
+        {id:"4-8",g:1,l:"4",n:8,w:"rice",k:"(명) 쌀",e:"n. the small seeds of a particular type of grass, cooked, and eaten as food",x:"Rice grows in warm climates.",xk:"쌀은 따뜻한 기후에서 자란다."},
+        {id:"4-9",g:1,l:"4",n:9,w:"scene",k:"(명) (연극 등의) 장, 장면",e:"n. part of a play during which there is no change in time or place",x:"Let's practice the second scene.",xk:"두 번째 장면을 연습하자."},
+        {id:"4-10",g:1,l:"4",n:10,w:"servant",k:"(명) 신하, 하인",e:"n. a person who is employed in another person's house, doing jobs such as cooking and cleaning, especially in the past",x:"The servant worked hard.",xk:"그 신하는 열심히 일했다."},
+        {id:"4-11",g:1,l:"4",n:11,w:"in surprise",k:"놀라서",e:"surprised",x:"I looked at her in surprise.",xk:"나는 놀라서 그녀를 바라보았다."},
+        {id:"4-12",g:1,l:"4",n:12,w:"theater",k:"(명) 극장",e:"n. a building where plays, movies, or concerts are presented",x:"I saw the movie in the theater.",xk:"나는 그 영화를 극장에서 보았다."},
+        {id:"4-14",g:1,l:"4",n:14,w:"for a while",k:"잠시 동안",e:"for a period of time, especially a short one",x:"Please wait for a while.",xk:"잠깐 기다려 주세요."},
+        {id:"4-15",g:1,l:"4",n:15,w:"wise",k:"(형) 지혜로운, 현명한",e:"a. having or showing the ability to make good judgments, based on a deep understanding and experience of life",x:"She was a wise leader.",xk:"그녀는 현명한 지도자였다."},
+        {id:"4-16",g:1,l:"4",n:16,w:"grain",k:"(명) 낟알",e:"n. a seed from a plant such as rice or wheat",x:"A few grains of rice are on the dish.",xk:"쌀 낟알 몇 개가 접시 위에 있다."},
+        {id:"4-17",g:1,l:"4",n:17,w:"greedy",k:"(형) 탐욕스러운, 욕심 많은",e:"a. wanting more than one needs",x:"He looked at the cookies with greedy eyes.",xk:"그는 탐욕스러운 눈으로 쿠키를 바라보았다."},
+        {id:"4-18",g:1,l:"4",n:18,w:"million",k:"(명) 100만",e:"n. the number 1,000,000",x:"Over 3 million people live in the city.",xk:"삼백만 명이 넘는 사람들이 그 도시에 살고 있다."},
+        {id:"4-19",g:1,l:"4",n:19,w:"reward",k:"(동) 보상[보답/사례]하다",e:"v. to give something to someone because they have done something good or helpful or have worked for it",x:"I will reward her with my good grade.",xk:"나는 그녀에게 좋은 성적으로 보답할 것이다."},
+        {id:"4-20",g:1,l:"4",n:20,w:"storehouse",k:"(명) 창고",e:"n. a building where things are stored",x:"The farmer has a big storehouse.",xk:"그 농부는 큰 창고를 가지고 있다."},
+        {id:"4-21",g:1,l:"4",n:21,w:"wisdom",k:"(명) 지혜, 현명함",e:"n. good sense and judgment, based especially on your experience of life",x:"My grandmother has wisdom and love.",xk:"나의 할머니는 지혜와 사랑이 있으시다."},
+        {id:"4-22",g:1,l:"4",n:22,w:"each",k:"(형) 각각의",e:"adj. every one of two or more people or things considered separately",x:"Each person has a different name.",xk:"각각의 사람은 다른 이름이 있다."},
+        {id:"4-23",g:1,l:"4",n:23,w:"fantastic",k:"(형) 환상적인, 굉장한",e:"adj. extremely good",x:"We had a fantastic dinner.",xk:"우리는 멋진 저녁 식사를 했다."},
+        {id:"4-24",g:1,l:"4",n:24,w:"fold",k:"(동) 접다",e:"v. to bend a part of your body so that it is no longer flat or straight",x:"He folded all his fingers.",xk:"그는 그의 손가락을 모두 접었다."},
+        {id:"4-25",g:1,l:"4",n:25,w:"hear",k:"(동) 듣다; 들리다",e:"v. to be told about something",x:"I can't hear you well.",xk:"나는 너의 말이 잘 안 들려."},
+        {id:"4-26",g:1,l:"4",n:26,w:"wonderful",k:"(형) 아주 멋진, 근사한",e:"adj. excellent; great; marvelous",x:"He had a lot of wonderful adventures.",xk:"그는 멋진 모험을 많이 했다."},
+        {id:"4-27",g:1,l:"4",n:27,w:"animation",k:"(명) 만화 영화",e:"n. moving images created from drawings, images of people and animals",x:"He likes animation movies.",xk:"그는 만화 영화를 좋아한다."},
+        {id:"4-28",g:1,l:"4",n:28,w:"candle",k:"(명) 초",e:"n. a stick of wax with a string through the middle, which you burn to give light",x:"They put the candles on the cake.",xk:"그들은 케이크 위에 초를 꽂았다."},
+        {id:"4-29",g:1,l:"4",n:29,w:"genre",k:"(명) 장르",e:"n. a particular type or category of literature or art",x:"What is your favorite movie genre?",xk:"당신이 가장 좋아하는 영화 장르는 무엇인가요?"},
+        {id:"4-30",g:1,l:"4",n:30,w:"ask for",k:"요구하다, 요청하다",e:"to say that you want to speak to someone or to request to see",x:"You can ask for help.",xk:"당신은 도움을 요청할 수 있다."},
+        {id:"4-31",g:1,l:"4",n:31,w:"handful",k:"(명) 한 줌, 한 움큼",e:"n. the quantity of something that can be held in one hand",x:"You will need a handful of salt.",xk:"당신은 한 줌의 소금이 필요할 것이다."},
+        {id:"4-32",g:1,l:"4",n:32,w:"more than",k:"~ 이상의",e:"indicating that one amount, or number exceeds another",x:"Betsy has more than six cookies.",xk:"Betsy는 여섯 개 이상의 쿠키를 가지고 있다."},
+        {id:"4-33",g:1,l:"4",n:33,w:"in trouble",k:"곤경에 빠진",e:"being in difficulties with someone",x:"She helped people in trouble.",xk:"그녀는 곤경에 빠진 사람들을 도왔다."},
+
+        {id:"5-1",g:1,l:"5",n:1,w:"battle",k:"(명) 전투",e:"n. a fight between two armies in a war",x:"Please stop this battle.",xk:"제발 이 전투를 멈춰 주세요."},
+        {id:"5-2",g:1,l:"5",n:2,w:"a bit",k:"약간",e:"slightly or to a small degree",x:"I was a bit late.",xk:"나는 약간 늦었다."},
+        {id:"5-3",g:1,l:"5",n:3,w:"cliff",k:"(명) 절벽",e:"n. a high, steep face of rock or earth",x:"The cliff is very high.",xk:"그 절벽은 매우 높다."},
+        {id:"5-4",g:1,l:"5",n:4,w:"coast",k:"(명) 해안",e:"n. the area where the land meets the sea",x:"My hometown is near the coast.",xk:"나의 고향은 해안 근처다."},
+        {id:"5-5",g:1,l:"5",n:5,w:"experience",k:"(명) 경험",e:"n. something that happens to you that affects how you feel",x:"They had a great experience in Boseong.",xk:"그들은 보성에서 좋은 경험을 했다."},
+        {id:"5-6",g:1,l:"5",n:6,w:"finally",k:"(부) 결국",e:"ad. after a long time",x:"I finally solved the problem.",xk:"나는 결국 문제를 해결했다."},
+        {id:"5-7",g:1,l:"5",n:7,w:"huge",k:"(형) 거대한",e:"a. extremely large in size, amount, or degree",x:"They live in a huge house.",xk:"그들은 거대한 집에 산다."},
+        {id:"5-8",g:1,l:"5",n:8,w:"imagine",k:"(동) 상상하다",e:"v. to form a picture or idea in your mind about what something could be like",x:"I imagine my life in the future.",xk:"나는 미래의 내 삶을 상상한다."},
+        {id:"5-9",g:1,l:"5",n:9,w:"mean",k:"(동) 의미하다",e:"v. to have or represent a particular meaning",x:"What does this word mean?",xk:"이 단어는 무슨 의미인가요?"},
+        {id:"5-10",g:1,l:"5",n:10,w:"museum",k:"(명) 박물관, 미술관",e:"n. a building where important cultural, historical, or scientific objects are kept and shown to the public",x:"There are many interesting paintings in the museum.",xk:"그 미술관에는 많은 흥미로운 그림들이 있다."},
+        {id:"5-11",g:1,l:"5",n:11,w:"peaceful",k:"(형) 평화로운",e:"a. quiet and calm; not worried or upset in any way",x:"The park is so peaceful.",xk:"그 공원은 매우 평화롭다."},
+        {id:"5-12",g:1,l:"5",n:12,w:"traditional",k:"(형) 전통의",e:"a. being part of the traditions of a country or group of people",x:"Curry is a traditional Indian dish.",xk:"카레는 전통적인 인도 음식이다."},
+        {id:"5-13",g:1,l:"5",n:13,w:"various",k:"(형) 다양한",e:"a. many different",x:"This painting shows various colors.",xk:"이 그림은 다양한 색을 보여 준다."},
+        {id:"5-14",g:1,l:"5",n:14,w:"view",k:"(명) 경치",e:"n. the whole area that you can see from somewhere, especially when it is very beautiful or impressive",x:"You can enjoy a beautiful view here.",xk:"당신은 여기서 아름다운 경치를 즐길 수 있다."},
+        {id:"5-15",g:1,l:"5",n:15,w:"famous",k:"(형) 유명한",e:"a. known and recognized by many people",x:"She is a famous singer.",xk:"그녀는 유명한 가수다."},
+        {id:"5-16",g:1,l:"5",n:16,w:"statue",k:"(명) 조각상",e:"n. an object made from a hard material, especially stone or metal, to look like a person or animal",x:"There is a statue of a lion in the park.",xk:"그 공원에는 사자 조각상이 있다."},
+        {id:"5-17",g:1,l:"5",n:17,w:"pond",k:"(명) 연못",e:"n. an area of water smaller than a lake, often artificially made",x:"Look at those fish in the pond.",xk:"연못 속의 저 물고기들을 봐라."},
+        {id:"5-18",g:1,l:"5",n:18,w:"admiral",k:"(명) 해군 대장",e:"n. an officer of very high rank in the navy",x:"Yi Sun-sin was a great admiral.",xk:"이순신은 훌륭한 해군 대장이었다."},
+        {id:"5-19",g:1,l:"5",n:19,w:"fisherman",k:"(명) 어부",e:"n. someone who catches fish, especially as a job",x:"A fisherman is catching fish in the sea.",xk:"어부가 바다에서 물고기를 잡고 있다."},
+        {id:"5-20",g:1,l:"5",n:20,w:"magician",k:"(명) 마술사",e:"n. an entertainer who performs magic tricks",x:"The magician changed a picture into a rabbit.",xk:"그 마술사는 사진을 토끼로 바꿨다."},
+        {id:"5-21",g:1,l:"5",n:21,w:"radish",k:"(명) 무",e:"n. a small vegetable whose red or white root is eaten raw and has a strong spicy taste",x:"My father grew this radish in the garden.",xk:"나의 아버지는 텃밭에서 이 무를 기르셨다."},
+        {id:"5-22",g:1,l:"5",n:22,w:"spicy",k:"(형) 매운",e:"a. containing strong flavors from spices",x:"Tteokbokki is spicy but delicious.",xk:"떡볶이는 맵지만 맛있다."},
+        {id:"5-23",g:1,l:"5",n:23,w:"squid",k:"(명) 오징어",e:"n. a sea creature with a long soft body and ten arms around its mouth",x:"The squid is swimming fast in the sea.",xk:"그 오징어는 바다 속을 빠르게 헤엄치고 있다."},
+        {id:"5-24",g:1,l:"5",n:24,w:"hundreds of",k:"수백의",e:"a large number",x:"There are hundreds of books in the library.",xk:"그 도서관에는 수백 권의 책들이 있다."},
+        {id:"5-25",g:1,l:"5",n:25,w:"go on a trip",k:"여행 가다",e:"to travel",x:"I’m going to go on a trip with my friends next week.",xk:"나는 다음 주에 나의 친구들과 함께 여행 갈 것이다."},
+        {id:"5-26",g:1,l:"5",n:26,w:"cable car",k:"케이블카",e:"a vehicle that is pulled along tracks by a cable",x:"You can get to the top of Namsan by cable car.",xk:"당신은 케이블카로 남산 정상에 오를 수 있다."},
+        {id:"5-27",g:1,l:"5",n:27,w:"temple",k:"(명) 사찰, 절",e:"n. a building used for the worship of a god or gods in some religions",x:"He drew beautiful pictures of the temple.",xk:"그는 그 사찰의 아름다운 그림을 그렸다."},
+        {id:"5-28",g:1,l:"5",n:28,w:"nickname",k:"(명) 별명",e:"n. a name given to a person, place, or thing in place of the real name",x:"His nickname is 'Happy Rabbit.'",xk:"그의 별명은 '행복한 토끼'이다."},
+        {id:"5-29",g:1,l:"5",n:29,w:"sunset",k:"(명) 일몰",e:"n. the time when the sun goes down",x:"We watched the sunset together.",xk:"우리는 함께 일몰을 봤다."},
+        {id:"5-30",g:1,l:"5",n:30,w:"roll",k:"(명) 말아 만든 것, 롤",e:"n. something rolled up or rounded mass of something",x:"He had cheese rolls for breakfast.",xk:"그는 아침 식사로 치즈롤을 먹었다."},
+
+        {id:"6-1",g:1,l:"6",n:1,w:"boring",k:"(형) 지루한",e:"a. not interesting or exciting",x:"History class was boring.",xk:"역사 수업은 지루했다."},
+        {id:"6-2",g:1,l:"6",n:2,w:"emotion",k:"(명) 감정",e:"n. a strong feeling such as joy, hatred, sorrow, or fear",x:"Her face didn't show any emotion.",xk:"그녀의 얼굴은 어떤 감정도 보여 주지 않았다."},
+        {id:"6-3",g:1,l:"6",n:3,w:"expensive",k:"(형) 비싼",e:"a. costing a lot of money",x:"New cars are expensive.",xk:"새 차들은 비싸다."},
+        {id:"6-4",g:1,l:"6",n:4,w:"express",k:"(동) 나타내다, 표현하다",e:"v. to show a feeling, opinion, or fact",x:"Nick expressed his ideas clearly.",xk:"Nick은 그의 생각을 분명하게 표현했다."},
+        {id:"6-5",g:1,l:"6",n:5,w:"own",k:"(형) 자신의",e:"a. belonging to oneself or itself alone",x:"He has his own room.",xk:"그는 자기 방이 있다."},
+        {id:"6-6",g:1,l:"6",n:6,w:"price",k:"(명) 값, 가격",e:"n. the amount of money you have to pay for something",x:"This toy has a high price.",xk:"이 장난감은 가격이 높다."},
+        {id:"6-7",g:1,l:"6",n:7,w:"scary",k:"(형) 무서운",e:"a. causing fear",x:"I had a really scary dream last night.",xk:"나는 어젯밤에 정말 무서운 꿈을 꿨다."},
+        {id:"6-8",g:1,l:"6",n:8,w:"shape",k:"(명) 모양, 형태",e:"n. the form or outline of an object",x:"What shape is the table?",xk:"그 탁자는 무슨 모양입니까?"},
+        {id:"6-9",g:1,l:"6",n:9,w:"shell",k:"(명) 껍데기, 껍질",e:"n. the hard outer covering of something, especially nuts, eggs, and some animals",x:"They are collecting shells on the beach.",xk:"그들은 해변에서 조개껍데기를 모으고 있다."},
+        {id:"6-10",g:1,l:"6",n:10,w:"success",k:"(명) 성공",e:"n. the achieving of the results wanted or hoped for",x:"The film was a great success.",xk:"그 영화는 대단한 성공이었다."},
+        {id:"6-11",g:1,l:"6",n:11,w:"trace",k:"(동) 따라가다",e:"v. to follow the shape or outline of something",x:"Trace the lines with your finger.",xk:"손가락으로 선을 따라가라."},
+        {id:"6-12",g:1,l:"6",n:12,w:"wild",k:"(형) 거친; 야생의",e:"a. not controlled; living or growing in natural conditions",x:"Wild colors are popular in modern art.\nLions are wild animals.",xk:"거친 색감은 현대 미술에서 인기 있다.\n사자는 야생 동물이다."},
+        {id:"6-13",g:1,l:"6",n:13,w:"beast",k:"(명) 야수",e:"n. an animal, especially a large or wild one",x:"The lion is the king of beasts.",xk:"사자는 야수의 왕이다."},
+        {id:"6-14",g:1,l:"6",n:14,w:"exhibit",k:"(동) 전시하다",e:"v. to show something in a public place so that people can go to see it",x:"She exhibits her paintings at this art gallery.",xk:"그녀는 이 미술관에서 자신의 그림들을 전시한다."},
+        {id:"6-15",g:1,l:"6",n:15,w:"unique",k:"(형) 독특한",e:"a. very special or unusual",x:"These potatoes look unique.",xk:"이 감자들은 독특하게 생겼다."},
+        {id:"6-16",g:1,l:"6",n:16,w:"nap",k:"(명) 낮잠",e:"n. a short sleep, especially during the day",x:"I usually take a nap after lunch.",xk:"나는 주로 점심을 먹고 낮잠을 잔다."},
+        {id:"6-17",g:1,l:"6",n:17,w:"snail",k:"(명) 달팽이",e:"n. a small soft creature that moves very slowly and has a hard shell on its back",x:"A snail is moving slowly.",xk:"달팽이가 느리게 움직이고 있다."},
+        {id:"6-18",g:1,l:"6",n:18,w:"create",k:"(동) 창조하다",e:"v. to make something new, or invent something",x:"The cook created a new dish.",xk:"그 요리사는 새로운 요리를 창조했다."},
+        {id:"6-19",g:1,l:"6",n:19,w:"strange",k:"(형) 이상한",e:"a. unusual or surprising, especially in a way that is difficult to explain or understand",x:"She heard a strange sound.",xk:"그녀는 이상한 소리를 들었다."},
+        {id:"6-20",g:1,l:"6",n:20,w:"exhibition",k:"(명) 전시회",e:"n. a public showing of art, crafts, products, or skills",x:"The exhibition is about traditional arts.",xk:"그 전시회는 전통 예술에 관한 것이다."},
+        {id:"6-21",g:1,l:"6",n:21,w:"at first",k:"처음에",e:"in or at the beginning",x:"Some students were nervous at first.",xk:"몇몇 학생들은 처음에 긴장했다."},
+        {id:"6-22",g:1,l:"6",n:22,w:"look like",k:"~인 것처럼 보이다",e:"to be similar in appearance to someone or something",x:"It looks like a balloon.",xk:"그것은 풍선인 것처럼 보인다."},
+        {id:"6-23",g:1,l:"6",n:23,w:"give up",k:"포기하다",e:"to stop doing something, especially something that you do regularly",x:"She didn't give up her dream.",xk:"그녀는 그녀의 꿈을 포기하지 않았다."},
+        {id:"6-24",g:1,l:"6",n:24,w:"artwork",k:"(명) 예술 작품",e:"n. paintings and other objects produced by artists",x:"You can see all of his artworks in this museum.",xk:"당신은 이 박물관에서 그의 모든 예술 작품을 볼 수 있다."},
+        {id:"6-25",g:1,l:"6",n:25,w:"cute",k:"(형) 귀여운",e:"a. having a pleasing and usually youthful appearance",x:"My brother is really cute.",xk:"나의 남동생은 정말 귀엽다."},
+        {id:"6-26",g:1,l:"6",n:26,w:"person",k:"(명) 사람",e:"n. a human being as distinguished from an animal or a thing",x:"I met a new person in the party.",xk:"나는 그 파티에서 새로운 사람을 만났다."},
+        {id:"6-27",g:1,l:"6",n:27,w:"simple",k:"(형) 간단한, 단순한",e:"a. made in a plain style, without a lot of decoration or unnecessary things added",x:"These cups have simple designs.",xk:"이 컵들은 단순한 디자인을 가지고 있다."},
+        {id:"6-28",g:1,l:"6",n:28,w:"gallery",k:"(명) 미술관",e:"n. a room or building that is used for showing works of art, sometimes so that they can be sold",x:"Many people visited the art gallery today.",xk:"오늘 많은 사람들이 미술관을 방문했다."},
+        {id:"6-29",g:1,l:"6",n:29,w:"compete",k:"(동) 경쟁하다, 겨루다",e:"v. to try to be better than someone or something else",x:"Tom will compete in the chess game next week.",xk:"Tom은 다음 주에 체스 경기에서 겨룰 것이다."},
+
+        {id:"7-1",g:1,l:"7",n:1,w:"army",k:"(명) 군대",e:"n. a large organized group of people trained to fight on land in a war",x:"My brother is in the army.",xk:"우리 형은 군대에 있다."},
+        {id:"7-2",g:1,l:"7",n:2,w:"beat",k:"(동) 휘젓다, (휘저어) 섞다",e:"v. to mix things together quickly with a fork or special kitchen machine",x:"Beat the eggs with a spoon.",xk:"숟가락으로 달걀을 휘저어라."},
+        {id:"7-3",g:1,l:"7",n:3,w:"fry",k:"(동) (기름에) 부치다, 튀기다",e:"v. to cook food in hot oil or fat",x:"I am frying some fish.",xk:"나는 생선을 튀기고 있다."},
+        {id:"7-4",g:1,l:"7",n:4,w:"giant",k:"(형) 거대한",e:"a. extremely large",x:"That pizza is giant.",xk:"저 피자는 거대하다."},
+        {id:"7-5",g:1,l:"7",n:5,w:"half",k:"(명) 반, 절반",e:"n. either of the two equal or nearly equal parts that together make up a whole",x:"He ate only half of the pizza.",xk:"그는 피자를 절반만 먹었다."},
+        {id:"7-6",g:1,l:"7",n:6,w:"mixture",k:"(명) 혼합물",e:"n. a liquid or other substance made by mixing several substances together, especially in cooking",x:"Add the eggs to the mixture.",xk:"혼합물에 달걀을 넣어라."},
+        {id:"7-7",g:1,l:"7",n:7,w:"order",k:"(동) 주문하다\n(명) 주문",e:"v. to ask for something to be made or delivered, especially in a restaurant or shop\nn. a request to make, supply, or deliver food or goods",x:"I ordered some salad.\nThe server took my order.",xk:"나는 샐러드를 조금 주문했다.\n종업원이 내 주문을 받았다."},
+        {id:"7-8",g:1,l:"7",n:8,w:"pan",k:"(명) 팬, 냄비",e:"n. a round flat pan with a long handle, used for frying food",x:"The eggs were frying in the pan.",xk:"달걀이 팬에서 구워지고 있었다."},
+        {id:"7-9",g:1,l:"7",n:9,w:"popular",k:"(형) 인기 있는",e:"a. liked by a lot of people",x:"Fried chicken is a popular food.",xk:"프라이드치킨은 인기 있는 음식이다."},
+        {id:"7-10",g:1,l:"7",n:10,w:"pour",k:"(동) 붓다, 따르다",e:"v. to cause to flow in a steady stream",x:"Please pour some oil into the pan.",xk:"팬에 기름을 조금 부어 주세요."},
+        {id:"7-11",g:1,l:"7",n:11,w:"recipe",k:"(명) 조리법",e:"n. a set of instructions for cooking a particular type of food",x:"I didn't read the recipe carefully.",xk:"나는 조리법을 주의 깊게 읽지 않았다."},
+        {id:"7-12",g:1,l:"7",n:12,w:"sour",k:"(형) 신",e:"adj. having a sharp, sometimes unpleasant, taste or smell, like a lemon, and not sweet",x:"This juice tastes really sour.",xk:"이 주스는 아주 신맛이 난다."},
+        {id:"7-13",g:1,l:"7",n:13,w:"step",k:"(명) 단계",e:"n. a stage in a process",x:"Go to the next step.",xk:"그 다음 단계로 가라."},
+        {id:"7-14",g:1,l:"7",n:14,w:"strawberry",k:"(명) 딸기",e:"n. a soft red juicy fruit with small seeds on its surface, or the plant that grows this fruit",x:"The strawberry was very sweet.",xk:"그 딸기는 매우 달았다."},
+        {id:"7-15",g:1,l:"7",n:15,w:"thick",k:"(형) 두꺼운",e:"a. having a large distance between two sides",x:"My glasses are thick.",xk:"내 안경은 두껍다."},
+        {id:"7-16",g:1,l:"7",n:16,w:"thin",k:"(형) 얇은",e:"a. having a small distance between two opposite sides",x:"This book is thin.",xk:"이 책은 얇다."},
+        {id:"7-17",g:1,l:"7",n:17,w:"wrap",k:"(동) 싸다",e:"v. to cover something with paper, cloth, or other material",x:"She wrapped the present.",xk:"그녀는 선물을 쌌다."},
+        {id:"7-18",g:1,l:"7",n:18,w:"chewy",k:"(형) 쫄깃한",e:"a. needing a lot of chewing",x:"The cookies were chewy.",xk:"그 쿠키는 쫄깃했다."},
+        {id:"7-19",g:1,l:"7",n:19,w:"crab",k:"(명) 게",e:"n. a sea animal with a hard shell, eight legs, and two large claws",x:"A crab has a hard shell.",xk:"게는 딱딱한 껍데기를 가졌다."},
+        {id:"7-20",g:1,l:"7",n:20,w:"dessert",k:"(명) 후식",e:"n. sweet food served after the main part of a meal",x:"We had ice cream for dessert.",xk:"우리는 후식으로 아이스크림을 먹었다."},
+        {id:"7-21",g:1,l:"7",n:21,w:"omelet",k:"(명) 오믈렛",e:"n. a dish made by mixing eggs together and frying them, often with small pieces of other food such as cheese or vegetables",x:"I had an omelet for breakfast.",xk:"나는 아침으로 오믈렛을 먹었다."},
+        {id:"7-22",g:1,l:"7",n:22,w:"dish",k:"(명) 요리",e:"n. food prepared in a particular way as part of a meal",x:"What is the best dish here?",xk:"이 집에서 가장 맛있는 요리는 무엇인가요?"},
+        {id:"7-23",g:1,l:"7",n:23,w:"picnic",k:"(명) 소풍",e:"n. an outing with food usually provided by members of the group and eaten in the open",x:"I made some sandwiches for the picnic.",xk:"나는 소풍을 위한 샌드위치를 조금 만들었다."},
+        {id:"7-24",g:1,l:"7",n:24,w:"tip",k:"(명) 조언",e:"n. a piece of advice or useful information",x:"I'll give you some tips.",xk:"제가 당신에게 조언을 드리겠습니다."},
+        {id:"7-25",g:1,l:"7",n:25,w:"curry",k:"(명) 카레",e:"n. a food, dish, or sauce in Indian cooking that is seasoned with a mixture of spices",x:"I ate curry for lunch.",xk:"나는 점심으로 카레를 먹었다."},
+        {id:"7-26",g:1,l:"7",n:26,w:"avocado",k:"(명) 아보카도",e:"n. a tropical fruit with thick, dark green or purple skin, a large, round seed, and soft, pale green flesh that can be eaten",x:"My brother doesn't like avocados.",xk:"나의 남동생은 아보카도를 좋아하지 않는다."},
+        {id:"7-27",g:1,l:"7",n:27,w:"barbecue",k:"(명) 바비큐",e:"n. meat, usually pork, cooked slowly on a metal frame in a container filled with smoke, and served in a barbecue sauce",x:"We had a barbecue party yesterday.",xk:"우리는 어제 바비큐 파티를 했다."},
+        {id:"7-28",g:1,l:"7",n:28,w:"daisy",k:"(명) 데이지 꽃",e:"n. a type of flower with a round, yellow center and a lot of thin, white petals",x:"My mother loves daisies.",xk:"어머니는 데이지 꽃을 좋아하신다."},
+        {id:"7-29",g:1,l:"7",n:29,w:"olive",k:"(명) 올리브",e:"n. a small, egg-shaped black or green fruit that is used as food or for making oil",x:"She never eats olives on a pizza.",xk:"그녀는 절대 피자에 있는 올리브를 먹지 않는다."},
+
+        {id:"8-1",g:1,l:"8",n:1,w:"curiously",k:"(부) 호기심을 갖고",e:"ad. in a way that shows a strong desire to know about something",x:"People are looking at the boy curiously.",xk:"사람들은 호기심 어린 눈으로 소년을 바라보고 있다."},
+        {id:"8-3",g:1,l:"8",n:3,w:"a few",k:"몇몇의",e:"some",x:"A few days later, I found my dog.",xk:"며칠 후, 나는 내 강아지를 찾았다."},
+        {id:"8-4",g:1,l:"8",n:4,w:"flat",k:"(형) <타이어·공 등이> 바람이 빠진, 펑크가 난",e:"a. not containing enough air",x:"She changed the flat tire.",xk:"그녀는 펑크 난 타이어를 교체했다."},
+        {id:"8-5",g:1,l:"8",n:5,w:"hug",k:"(동) 안다, 포옹하다",e:"v. to put your arms around someone and hold them tightly to show love or friendship",x:"They hugged each other.",xk:"그들은 서로를 껴안았다."},
+        {id:"8-6",g:1,l:"8",n:6,w:"hurt",k:"(동) 다치게 하다",e:"v. to injure yourself or someone else",x:"She fell and hurt her leg badly.",xk:"그녀는 넘어져서 다리를 심하게 다쳤다."},
+        {id:"8-7",g:1,l:"8",n:7,w:"leave",k:"(동) 떠나다",e:"v. to go away from a person or a place",x:"What time did you leave your house?",xk:"당신은 몇 시에 집에서 나왔습니까?"},
+        {id:"8-8",g:1,l:"8",n:8,w:"nervous",k:"(형) 초조한, 긴장한, 불안한",e:"a. anxious about something or afraid of something",x:"I felt nervous before the interview.",xk:"나는 인터뷰 전에 긴장했다."},
+        {id:"8-9",g:1,l:"8",n:9,w:"scarf",k:"(명) 목도리",e:"n. a piece of cloth that you wear around your neck, head, or shoulders, especially to keep warm",x:"I always wear gloves and a scarf in winter.",xk:"나는 겨울에 항상 장갑과 목도리를 착용한다."},
+        {id:"8-10",g:1,l:"8",n:10,w:"spread",k:"(동) 번지다",e:"v. to cover, or to make something cover, a larger and larger area",x:"A smile spread over his face.",xk:"그의 얼굴에 미소가 번졌다."},
+        {id:"8-11",g:1,l:"8",n:11,w:"suddenly",k:"(부) 갑자기",e:"ad. quickly and unexpectedly",x:"The sky suddenly went dark.",xk:"하늘이 갑자기 어두워졌다."},
+        {id:"8-12",g:1,l:"8",n:12,w:"trust",k:"(동) 신뢰하다, 믿다",e:"v. to believe that something is true or that you can rely on it",x:"I trust my mother's words.",xk:"나는 어머니의 말을 믿는다."},
+        {id:"8-13",g:1,l:"8",n:13,w:"wave",k:"(동) 손을 흔들다",e:"v. to move your hand or arm from side to side in the air in order to signal or greet someone",x:"She smiled and waved at me.",xk:"그녀는 미소를 지으며 나에게 손을 흔들었다."},
+        {id:"8-14",g:1,l:"8",n:14,w:"without",k:"(전) ~ 없이",e:"prep. not having, experiencing or showing something",x:"Jack walked in the rain without an umbrella.",xk:"Jack은 우산 없이 빗속을 걸었다."},
+        {id:"8-15",g:1,l:"8",n:15,w:"lonely",k:"(형) 외로운, 고독한",e:"a. unhappy because you have no friends or people to talk to",x:"Emily lives alone and feels lonely.",xk:"Emily는 혼자 살고 외로움을 느낀다."},
+        {id:"8-16",g:1,l:"8",n:16,w:"hedgehog",k:"(명) 고슴도치",e:"n. a small brown animal with stiff parts like needles covering its back.",x:"The hedgehog is a very small animal with spines.",xk:"고슴도치는 가시가 있는 매우 작은 동물이다."},
+        {id:"8-17",g:1,l:"8",n:17,w:"spine",k:"(명) (동물·식물의) 가시",e:"n. any of the sharp, pointed parts like needles on some plants and animals",x:"Be careful of the spines on the plant.",xk:"그 식물의 가시를 조심해라."},
+        {id:"8-18",g:1,l:"8",n:18,w:"teen",k:"(형) 십 대의",e:"a. relating to teenagers",x:"How was your teen life?",xk:"당신의 십 대 생활은 어땠나요?"},
+        {id:"8-19",g:1,l:"8",n:19,w:"scared",k:"(형) 무서워하는",e:"a. frightened of something, or nervous about something",x:"She is scared of water.",xk:"그녀는 물을 무서워한다."},
+        {id:"8-20",g:1,l:"8",n:20,w:"because of",k:"~ 때문에",e:"by reason of",x:"I didn’t go out because of the bad weather.",xk:"나는 궂은 날씨 때문에 밖에 나가지 않았다."},
+        {id:"8-21",g:1,l:"8",n:21,w:"first aid station",k:"구급소, 응급 치료소",e:"the place where the emergency care or treatment is given to an ill or injured person before the regular medical treatment",x:"They are taking him to the first aid station.",xk:"그들은 그를 응급 치료소로 데려가고 있다."},
+        {id:"8-22",g:1,l:"8",n:22,w:"dentist",k:"(명) 치과의사",e:"n. a person whose job is to care for people's teeth",x:"My mother is a dentist.",xk:"나의 어머니는 치과의사이시다."},
+        {id:"8-23",g:1,l:"8",n:23,w:"lost & found",k:"분실물 보관소",e:"a place in a public building where things that people have lost are stored",x:"I found my diary at the lost and found.",xk:"나는 분실물 보관소에서 내 일기장을 찾았다."},
+        {id:"8-24",g:1,l:"8",n:24,w:"glove",k:"(명) 장갑",e:"n. a piece of clothing that is worn on the hand and wrist for warmth or protection, with separate parts for each finger",x:"She found his glove in the car.",xk:"그녀는 차에서 그의 장갑을 찾았다."},
+        {id:"8-25",g:1,l:"8",n:25,w:"grade",k:"(명) 성적",e:"n. a number or letter that shows how good someone's work or performance is",x:"She got high grades in English.",xk:"그녀는 영어에서 높은 성적을 얻었다."},
+        {id:"8-26",g:1,l:"8",n:26,w:"happen",k:"(동) 일어나다, 발생하다",e:"v. to take place especially without being planned",x:"What happened?",xk:"무슨 일이야?"},
+        {id:"8-27",g:1,l:"8",n:27,w:"lawyer",k:"(명) 변호사",e:"n. a person whose job is to guide and assist people in matters relating to the law",x:"My future dream is to be a lawyer.",xk:"내 장래 희망은 변호사가 되는 것이다."},
+        {id:"8-29",g:1,l:"8",n:29,w:"locker",k:"(명) 물품 보관함",e:"n. a drawer or cupboard that may be closed with a lock",x:"Please keep your books in the locker.",xk:"책은 물품 보관함에 넣어 주세요."},
+        {id:"8-30",g:1,l:"8",n:30,w:"sponge",k:"(명) 스펀지",e:"n. a soft substance that is full of small holes and can absorb a lot of liquid, and is used for washing and cleaning",x:"This cake looks like a sponge.",xk:"이 케이크는 스펀지 같아 보인다."},
+        {id:"8-32",g:1,l:"8",n:32,w:"next to",k:"~ 옆에",e:"in a position right by someone or something",x:"The library is next to the middle school.",xk:"그 도서관은 중학교 옆에 있다."},
+
+        {id:"SL-1",g:1,l:"SL",n:1,w:"breathe",k:"(동) 호흡하다",e:"v. to take air into your lungs and send it out again",x:"Please breathe through your nose.",xk:"코로 호흡하세요."},
+        {id:"SL-2",g:1,l:"SL",n:2,w:"copy",k:"(동) 따라 하다",e:"v. to do something in the same way as another",x:"The dancers copied each other.",xk:"무용수들은 서로를 따라 했다."},
+        {id:"SL-3",g:1,l:"SL",n:3,w:"detail",k:"(명) 세부 사항",e:"n. a single feature, fact, or piece of information about something",x:"The artist added details to the paintings.",xk:"그 예술가는 그림에 세부적인 부분들을 더했다."},
+        {id:"SL-4",g:1,l:"SL",n:4,w:"engineer",k:"(명) 기술자",e:"n. one who is trained in the use or design of machines or engines, or in other technologies",x:"The engineer used a lot of tools.",xk:"그 기술자는 많은 도구를 사용했다."},
+        {id:"SL-5",g:1,l:"SL",n:5,w:"lead",k:"(동) 이끌다",e:"v. to go with or in front of a person or an animal to show the way or to make them go in the right direction",x:"Tom leads the soccer team.",xk:"Tom은 축구 팀을 이끈다."},
+        {id:"SL-6",g:1,l:"SL",n:6,w:"list",k:"(명) 목록",e:"n. a series of names, numbers, or things placed one after another in a written form",x:"I saw my name on the list.",xk:"나는 목록에서 내 이름을 봤다."},
+        {id:"SL-7",g:1,l:"SL",n:7,w:"manager",k:"(명) 경영자, 관리자",e:"n. someone whose job is to manage part or all of a company or other organization",x:"She is the manager of a small office.",xk:"그녀는 작은 사무실의 관리자이다."},
+        {id:"SL-8",g:1,l:"SL",n:8,w:"reporter",k:"(명) 기자",e:"n. a person who collects and reports news for newspapers, radio or television",x:"The reporter asked many questions.",xk:"그 기자는 많은 질문을 했다."},
+        {id:"SL-9",g:1,l:"SL",n:9,w:"shining",k:"(형) 빛나는",e:"a. producing bright light",x:"Look at the shining stars in the sky.",xk:"하늘에서 반짝이는 별들을 봐."},
+        {id:"SL-10",g:1,l:"SL",n:10,w:"shoot",k:"(동) 쏘다",e:"v. to make something move quickly in a particular direction",x:"The firefighters shot water.",xk:"그 소방관들은 물을 쐈다."},
+        {id:"SL-11",g:1,l:"SL",n:11,w:"solve",k:"(동) 해결하다",e:"v. to find a way of dealing with a problem or difficult situation",x:"He solved the difficult problem.",xk:"그는 어려운 문제를 풀었다."},
+        {id:"SL-12",g:1,l:"SL",n:12,w:"suit",k:"(명) (특정한 활동 때 입는) 옷",e:"n. a set of clothing worn for a particular activity",x:"She is wearing a diving suit to swim in the sea.",xk:"그녀는 바다에서 수영하기 위해 잠수복을 입고 있다."},
+        {id:"SL-13",g:1,l:"SL",n:13,w:"tool",k:"(명) 도구",e:"n. something that you hold in your hand and use to do a particular job",x:"We need a tool to open the box.",xk:"우리는 그 상자를 열기 위해 도구가 필요하다."},
+        {id:"SL-14",g:1,l:"SL",n:14,w:"toward",k:"(전) ~ 쪽으로, ~을 향하여",e:"prep. in the direction of somebody/something",x:"The dog ran toward me.",xk:"그 개는 내 쪽으로 달려왔다."},
+        {id:"SL-15",g:1,l:"SL",n:15,w:"volunteer",k:"(동) 자원봉사로 하다",e:"v. to offer to do something without being forced to do it or without getting paid for it",x:"I volunteer to clean up the park.",xk:"나는 공원을 청소하는 자원봉사를 한다."},
+        {id:"SL-16",g:1,l:"SL",n:16,w:"costume",k:"(명) 의상",e:"n. a set of clothes worn to make one look like some other person, animal, or thing",x:"He wore a costume for the festival.",xk:"그는 축제를 위한 의상을 입었다."},
+        {id:"SL-17",g:1,l:"SL",n:17,w:"device",k:"(명) 장치, 기구",e:"n. a machine or tool that does a special job",x:"A computer is a useful device.",xk:"컴퓨터는 유용한 장치이다."},
+        {id:"SL-18",g:1,l:"SL",n:18,w:"firefighter",k:"(명) 소방관",e:"n. someone whose job is to stop fires burning",x:"The firefighters ran up the stairs to save people.",xk:"소방관들은 사람들을 구하기 위해 계단을 뛰어올랐다."},
+        {id:"SL-19",g:1,l:"SL",n:19,w:"worthwhile",k:"(형) 가치 있는",e:"a. important or useful",x:"I want to do a worthwhile job.",xk:"나는 가치 있는 일을 하고 싶다."},
+        {id:"SL-20",g:1,l:"SL",n:20,w:"reality",k:"(명) 현실",e:"n. what actually happens or is true",x:"Will time travel become a reality?",xk:"시간 여행은 현실이 될까?"},
+        {id:"SL-21",g:1,l:"SL",n:21,w:"meaningful",k:"(형) 의미 있는",e:"a. serious and important",x:"This picture is meaningful to me.",xk:"이 사진은 나에게 의미 있다."},
+        {id:"SL-22",g:1,l:"SL",n:22,w:"get out of",k:"~ 밖으로 나가다",e:"to leave a room or building",x:"We should get out of here before it gets dark.",xk:"어두워지기 전에 우리는 이곳을 나가야 해."},
+        {id:"SL-23",g:1,l:"SL",n:23,w:"look over",k:"훑어보다",e:"to quickly examine something",x:"I looked over the book.",xk:"나는 책을 훑어봤다."},
+        {id:"SL-24",g:1,l:"SL",n:24,w:"in a hurry",k:"급히",e:"more quickly than usual",x:"She cleaned her room in a hurry.",xk:"그녀는 자기의 방을 급히 청소했다."},
+        {id:"SL-25",g:1,l:"SL",n:25,w:"puzzle",k:"(명) 퍼즐",e:"n. a problem or question that you have to answer by using your skill or knowledge",x:"We can finish this puzzle together.",xk:"우리는 함께 이 퍼즐을 끝낼 수 있다."},
+        {id:"SL-26",g:1,l:"SL",n:26,w:"social worker",k:"사회복지사",e:"a person who works for the social services providing help and support for people who need it",x:"I want to be a social worker.",xk:"나는 사회복지사가 되고 싶다."}
+      ];
+
+      const STORAGE_KEY = "m1VocabApp.progress.v1";
+      const TTS_KEY = "m1VocabApp.tts.v1";
+
+      let state = {
+        known: {},
+        review: {},
+        star: {}
+      };
+      let filtered = [];
+      let cardIndex = 0;
+      let autoPlaying = false;
+      let autoIndex = 0;
+      let activeAudio = null;
+      const googleCache = new Map();
+      const geminiCache = new Map();
+
+      const GEMINI_VOICES = [
+        { name: "Kore", trait: "단단함" },
+        { name: "Aoede", trait: "부드러움" },
+        { name: "Zephyr", trait: "밝음" },
+        { name: "Puck", trait: "경쾌함" },
+        { name: "Charon", trait: "정보 전달" },
+        { name: "Fenrir", trait: "활기참" },
+        { name: "Leda", trait: "청량함" },
+        { name: "Orus", trait: "단단함" },
+        { name: "Callirrhoe", trait: "편안함" },
+        { name: "Autonoe", trait: "밝음" },
+        { name: "Enceladus", trait: "숨결감" },
+        { name: "Iapetus", trait: "선명함" },
+        { name: "Umbriel", trait: "편안함" },
+        { name: "Algieba", trait: "매끄러움" },
+        { name: "Despina", trait: "부드러움" },
+        { name: "Erinome", trait: "또렷함" },
+        { name: "Algenib", trait: "중후함" },
+        { name: "Rasalgethi", trait: "정보 전달" },
+        { name: "Laomedeia", trait: "경쾌함" },
+        { name: "Achernar", trait: "부드러움" },
+        { name: "Alnilam", trait: "단단함" },
+        { name: "Schedar", trait: "고름" },
+        { name: "Gacrux", trait: "성숙함" },
+        { name: "Pulcherrima", trait: "적극적" },
+        { name: "Achird", trait: "친근함" },
+        { name: "Zubenelgenubi", trait: "편안함" },
+        { name: "Vindemiatrix", trait: "온화함" },
+        { name: "Sadachbia", trait: "생기있음" },
+        { name: "Sadaltager", trait: "지적임" },
+        { name: "Sulafat", trait: "따뜻함" }
+      ];
+
+      let quizItems = [];
+      let quizIdx = 0;
+      let quizScore = 0;
+      let quizWrong = [];
+      let quizAnswered = false;
+
+      const els = {
+        status: document.getElementById("status"),
+        lessonSelect: document.getElementById("lesson-select"),
+        stateFilter: document.getElementById("state-filter"),
+        searchInput: document.getElementById("search-input"),
+        progressSummary: document.getElementById("progress-summary"),
+        tabs: [
+          document.getElementById("tab-card"),
+          document.getElementById("tab-list"),
+          document.getElementById("tab-quiz")
+        ],
+        panels: [
+          document.getElementById("panel-card"),
+          document.getElementById("panel-list"),
+          document.getElementById("panel-quiz")
+        ],
+        cardEmpty: document.getElementById("card-empty"),
+        cardBody: document.getElementById("card-body"),
+        cardBadges: document.getElementById("card-badges"),
+        cardWord: document.getElementById("card-word"),
+        cardDetail: document.getElementById("card-detail"),
+        cardKor: document.getElementById("card-kor"),
+        cardEng: document.getElementById("card-eng"),
+        cardEx: document.getElementById("card-ex"),
+        cardExKor: document.getElementById("card-ex-kor"),
+        btnCardToggle: document.getElementById("btn-card-toggle-detail"),
+        btnCardKnown: document.getElementById("btn-card-known"),
+        btnCardReview: document.getElementById("btn-card-review"),
+        btnCardStar: document.getElementById("btn-card-star"),
+        vocabList: document.getElementById("vocab-list"),
+        btnAutoStart: document.getElementById("btn-auto-start"),
+        btnAutoStop: document.getElementById("btn-auto-stop"),
+        chkAutoKor: document.getElementById("chk-auto-kor"),
+        chkAutoEx: document.getElementById("chk-auto-ex"),
+        chkAutoExKor: document.getElementById("chk-auto-ex-kor"),
+        quizType: document.getElementById("quiz-type"),
+        quizCount: document.getElementById("quiz-count"),
+        btnQuizStart: document.getElementById("btn-quiz-start"),
+        btnQuizRetry: document.getElementById("btn-quiz-retry-wrong"),
+        quizArea: document.getElementById("quiz-area"),
+        quizProgress: document.getElementById("quiz-progress"),
+        quizQuestion: document.getElementById("quiz-question"),
+        quizOptions: document.getElementById("quiz-options"),
+        quizFeedback: document.getElementById("quiz-feedback"),
+        btnQuizNext: document.getElementById("btn-quiz-next"),
+        quizResult: document.getElementById("quiz-result"),
+        ttsEngine: document.getElementById("tts-engine"),
+        ttsRate: document.getElementById("tts-rate"),
+        browserVoiceSettings: document.getElementById("browser-voice-settings"),
+        googleVoiceSettings: document.getElementById("google-voice-settings"),
+        geminiVoiceSettings: document.getElementById("gemini-voice-settings"),
+        browserEnVoice: document.getElementById("browser-en-voice"),
+        browserKoVoice: document.getElementById("browser-ko-voice"),
+        googleApiKey: document.getElementById("google-api-key"),
+        googleEnVoice: document.getElementById("google-en-voice"),
+        googleKoVoice: document.getElementById("google-ko-voice"),
+        chkSaveKey: document.getElementById("chk-save-key"),
+        geminiApiKey: document.getElementById("gemini-api-key"),
+        geminiModel: document.getElementById("gemini-model"),
+        geminiEnVoice: document.getElementById("gemini-en-voice"),
+        geminiKoVoice: document.getElementById("gemini-ko-voice"),
+        geminiStyle: document.getElementById("gemini-style"),
+        chkSaveGeminiKey: document.getElementById("chk-save-gemini-key")
+      };
+
+      function announce(msg, type) {
+        els.status.textContent = msg;
+        els.status.className = "status-box" + (type ? " " + type : "");
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state.known = parsed.known || {};
+            state.review = parsed.review || {};
+            state.star = parsed.star || {};
+          }
+          const ttsRaw = localStorage.getItem(TTS_KEY);
+          if (ttsRaw) {
+            const t = JSON.parse(ttsRaw);
+            if (t.engine) els.ttsEngine.value = t.engine;
+            if (t.rate) els.ttsRate.value = t.rate;
+            if (t.enVoice) els.googleEnVoice.value = t.enVoice;
+            if (t.koVoice) els.googleKoVoice.value = t.koVoice;
+            if (t.saveKey) {
+              els.chkSaveKey.checked = true;
+              els.googleApiKey.value = t.apiKey || "";
+            }
+            if (t.geminiModel) els.geminiModel.value = t.geminiModel;
+            if (t.geminiEnVoice) els.geminiEnVoice.value = t.geminiEnVoice;
+            if (t.geminiKoVoice) els.geminiKoVoice.value = t.geminiKoVoice;
+            if (typeof t.geminiStyle === "string") els.geminiStyle.value = t.geminiStyle;
+            if (t.saveGeminiKey) {
+              els.chkSaveGeminiKey.checked = true;
+              els.geminiApiKey.value = t.geminiApiKey || "";
+            }
+          }
+        } catch (e) {}
+        syncTtsUi();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function saveTts() {
+        try {
+          localStorage.setItem(TTS_KEY, JSON.stringify({
+            engine: els.ttsEngine.value,
+            rate: els.ttsRate.value,
+            enVoice: els.googleEnVoice.value.trim(),
+            koVoice: els.googleKoVoice.value.trim(),
+            saveKey: els.chkSaveKey.checked,
+            apiKey: els.chkSaveKey.checked ? els.googleApiKey.value.trim() : "",
+            geminiModel: els.geminiModel.value.trim(),
+            geminiEnVoice: els.geminiEnVoice.value,
+            geminiKoVoice: els.geminiKoVoice.value,
+            geminiStyle: els.geminiStyle.value,
+            saveGeminiKey: els.chkSaveGeminiKey.checked,
+            geminiApiKey: els.chkSaveGeminiKey.checked ? els.geminiApiKey.value.trim() : ""
+          }));
+        } catch (e) {}
+      }
+
+      function syncTtsUi() {
+        const engine = els.ttsEngine.value;
+        els.browserVoiceSettings.hidden = engine !== "browser";
+        els.googleVoiceSettings.hidden = engine !== "google";
+        els.geminiVoiceSettings.hidden = engine !== "gemini";
+      }
+
+      function populateGeminiVoices() {
+        els.geminiEnVoice.innerHTML = "";
+        els.geminiKoVoice.innerHTML = "";
+        GEMINI_VOICES.forEach(function (v, idx) {
+          const label = v.name + " (" + v.trait + ")";
+          els.geminiEnVoice.add(new Option(label, v.name));
+          els.geminiKoVoice.add(new Option(label, v.name));
+          if (v.name === "Kore") els.geminiEnVoice.selectedIndex = idx;
+          if (v.name === "Aoede") els.geminiKoVoice.selectedIndex = idx;
+        });
+      }
+
+      function populateBrowserVoices() {
+        if (!("speechSynthesis" in window)) return;
+        const voices = window.speechSynthesis.getVoices();
+        els.browserEnVoice.innerHTML = "";
+        els.browserKoVoice.innerHTML = "";
+
+        const enOptDefault = new Option("자동 선택 (영어)", "");
+        const koOptDefault = new Option("자동 선택 (한국어)", "");
+        els.browserEnVoice.add(enOptDefault);
+        els.browserKoVoice.add(koOptDefault);
+
+        voices.forEach(function (v) {
+          if (v.lang.toLowerCase().startsWith("en")) {
+            els.browserEnVoice.add(new Option(v.name + " (" + v.lang + ")", v.name));
+          }
+          if (v.lang.toLowerCase().startsWith("ko")) {
+            els.browserKoVoice.add(new Option(v.name + " (" + v.lang + ")", v.name));
+          }
+        });
+      }
+
+      if ("speechSynthesis" in window) {
+        populateBrowserVoices();
+        window.speechSynthesis.onvoiceschanged = populateBrowserVoices;
+      }
+
+      function stopAllAudio() {
+        autoPlaying = false;
+        els.btnAutoStart.disabled = false;
+        els.btnAutoStop.disabled = true;
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        if (activeAudio) {
+          activeAudio.pause();
+          activeAudio = null;
+        }
+      }
+
+      function cleanForSpeech(text) {
+        return String(text || "")
+          .replace(/\(명\)/g, "명사, ")
+          .replace(/\(동\)/g, "동사, ")
+          .replace(/\(형\)/g, "형용사, ")
+          .replace(/\(부\)/g, "부사, ")
+          .replace(/\(대\)/g, "대명사, ")
+          .replace(/\(전\)/g, "전치사, ")
+          .replace(/\n/g, ". ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function base64ToBlob(b64, type) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new Blob([bytes], { type: type });
+      }
+
+      function pcm16ToWavBlob(base64, sampleRate) {
+        const bin = atob(base64);
+        const pcmBytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) pcmBytes[i] = bin.charCodeAt(i);
+        const numChannels = 1;
+        const bitsPerSample = 16;
+        const byteRate = sampleRate * numChannels * (bitsPerSample / 8);
+        const blockAlign = numChannels * (bitsPerSample / 8);
+        const dataSize = pcmBytes.length;
+        const buffer = new ArrayBuffer(44 + dataSize);
+        const view = new DataView(buffer);
+        function writeStr(off, s) {
+          for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+        }
+        writeStr(0, "RIFF");
+        view.setUint32(4, 36 + dataSize, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, numChannels, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, byteRate, true);
+        view.setUint16(32, blockAlign, true);
+        view.setUint16(34, bitsPerSample, true);
+        writeStr(36, "data");
+        view.setUint32(40, dataSize, true);
+        new Uint8Array(buffer, 44).set(pcmBytes);
+        return new Blob([buffer], { type: "audio/wav" });
+      }
+
+      function tryPlayLocalMp3(url) {
+        return new Promise(function (resolve) {
+          const audio = new Audio(url);
+          let settled = false;
+          function done(ok) {
+            if (settled) return;
+            settled = true;
+            if (activeAudio === audio) activeAudio = null;
+            resolve(ok);
+          }
+          activeAudio = audio;
+          audio.onended = function () { done(true); };
+          audio.onerror = function () { done(false); };
+          audio.play().catch(function () { done(false); });
+        });
+      }
+
+      async function speakOne(text, lang, localFile) {
+        const cleaned = cleanForSpeech(text);
+        if (!cleaned) return;
+
+        if (localFile) {
+          const played = await tryPlayLocalMp3(localFile);
+          if (played) return;
+        }
+
+        const baseRate = parseFloat(els.ttsRate.value) || 1.0;
+        const rate = Math.max(0.6, Math.min(1.5, lang === "ko" ? Math.min(1.5, baseRate * 1.1) : Math.max(0.6, baseRate * 0.9)));
+
+        if (els.ttsEngine.value === "gemini") {
+          const key = els.geminiApiKey.value.trim();
+          if (!key) {
+            announce("Gemini API 키가 없어 브라우저 기본 음성으로 재생합니다. 음성 설정에서 키를 입력해 주세요.", "warn");
+            return speakBrowser(cleaned, lang, rate);
+          }
+          const model = els.geminiModel.value.trim() || "gemini-2.5-flash-preview-tts";
+          const voiceName = lang === "ko" ? (els.geminiKoVoice.value || "Aoede") : (els.geminiEnVoice.value || "Kore");
+          const style = els.geminiStyle.value.trim();
+          const promptText = style ? (style + "\n\n" + cleaned) : cleaned;
+          const cacheKey = model + "|" + voiceName + "|" + style + "|" + cleaned;
+
+          return new Promise(async function (resolve) {
+            try {
+              let url = geminiCache.get(cacheKey);
+              if (!url) {
+                const res = await fetch(
+                  "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(key),
+                  {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      contents: [{ parts: [{ text: promptText }] }],
+                      generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                          voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: voiceName }
+                          }
+                        }
+                      }
+                    })
+                  }
+                );
+                const data = await res.json();
+                if (!res.ok) {
+                  throw new Error((data && data.error && data.error.message) || ("HTTP " + res.status));
+                }
+                const candidates = data.candidates || [];
+                let inlineData = null;
+                for (let i = 0; i < candidates.length; i++) {
+                  const parts = (candidates[i].content && candidates[i].content.parts) || [];
+                  for (let j = 0; j < parts.length; j++) {
+                    if (parts[j].inlineData && parts[j].inlineData.data) {
+                      inlineData = parts[j].inlineData;
+                      break;
+                    }
+                  }
+                  if (inlineData) break;
+                }
+                if (!inlineData) throw new Error("응답에 오디오 데이터가 없습니다.");
+                const mime = (inlineData.mimeType || "audio/L16;rate=24000").toLowerCase();
+                let blob;
+                if (mime.includes("mpeg") || mime.includes("mp3")) {
+                  blob = base64ToBlob(inlineData.data, "audio/mpeg");
+                } else if (mime.includes("wav")) {
+                  blob = base64ToBlob(inlineData.data, "audio/wav");
+                } else {
+                  const rm = mime.match(/rate=(\d+)/);
+                  blob = pcm16ToWavBlob(inlineData.data, rm ? parseInt(rm[1], 10) : 24000);
+                }
+                url = URL.createObjectURL(blob);
+                geminiCache.set(cacheKey, url);
+              }
+              const audio = new Audio(url);
+              audio.playbackRate = rate;
+              activeAudio = audio;
+              audio.onended = function () { activeAudio = null; resolve(); };
+              audio.onerror = function () { activeAudio = null; resolve(); };
+              await audio.play();
+            } catch (err) {
+              announce("Gemini-TTS 오류로 기본 음성으로 재생합니다: " + err.message, "warn");
+              speakBrowser(cleaned, lang, rate).then(resolve);
+            }
+          });
+        }
+
+        if (els.ttsEngine.value === "google") {
+          const key = els.googleApiKey.value.trim();
+          if (!key) {
+            announce("구글 클라우드 API 키가 없어 브라우저 기본 음성으로 전환하거나 키를 입력해 주세요.", "warn");
+            return speakBrowser(cleaned, lang, rate);
+          }
+          const voiceName = lang === "ko"
+            ? (els.googleKoVoice.value.trim() || "ko-KR-Chirp3-HD-Leda")
+            : (els.googleEnVoice.value.trim() || "en-US-Chirp3-HD-Leda");
+          const languageCode = voiceName.split("-").slice(0, 2).join("-") || (lang === "ko" ? "ko-KR" : "en-US");
+          const cacheKey = voiceName + "|" + rate + "|" + cleaned;
+
+          return new Promise(async function (resolve) {
+            try {
+              let url = googleCache.get(cacheKey);
+              if (!url) {
+                const audioConfig = { audioEncoding: "MP3", speakingRate: rate };
+                const res = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize?key=" + encodeURIComponent(key), {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    input: { text: cleaned },
+                    voice: { languageCode: languageCode, name: voiceName },
+                    audioConfig: audioConfig
+                  })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.audioContent) {
+                  throw new Error((data && data.error && data.error.message) || ("HTTP " + res.status));
+                }
+                const blob = base64ToBlob(data.audioContent, "audio/mpeg");
+                url = URL.createObjectURL(blob);
+                googleCache.set(cacheKey, url);
+              }
+              const audio = new Audio(url);
+              activeAudio = audio;
+              audio.onended = function () { activeAudio = null; resolve(); };
+              audio.onerror = function () { activeAudio = null; resolve(); };
+              await audio.play();
+            } catch (err) {
+              announce("구글 TTS 오류로 기본 음성으로 재생합니다: " + err.message, "warn");
+              speakBrowser(cleaned, lang, rate).then(resolve);
+            }
+          });
+        }
+        return speakBrowser(cleaned, lang, rate);
+      }
+
+      function speakBrowser(text, lang, rate) {
+        return new Promise(function (resolve) {
+          if (!("speechSynthesis" in window)) {
+            announce("이 브라우저는 기본 음성 읽기를 지원하지 않습니다.", "warn");
+            resolve();
+            return;
+          }
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = lang === "ko" ? "ko-KR" : "en-US";
+          u.rate = rate;
+          const desiredName = lang === "ko" ? els.browserKoVoice.value : els.browserEnVoice.value;
+          if (desiredName) {
+            const match = window.speechSynthesis.getVoices().find(function (v) { return v.name === desiredName; });
+            if (match) u.voice = match;
+          }
+          u.onend = function () { resolve(); };
+          u.onerror = function () { resolve(); };
+          window.speechSynthesis.speak(u);
+        });
+      }
+
+      function waitMs(ms) {
+        return new Promise(function (resolve) { setTimeout(resolve, ms); });
+      }
+
+      async function speakSequence(items) {
+        stopAllAudio();
+        for (let i = 0; i < items.length; i++) {
+          await speakOne(items[i].text, items[i].lang, items[i].file);
+          if (i < items.length - 1) await waitMs(300);
+        }
+      }
+
+      function lessonLabel(l) {
+        return l === "SL" ? "SL" : (l + "과");
+      }
+
+      function applyFilter() {
+        const lesson = els.lessonSelect.value;
+        const st = els.stateFilter.value;
+        const q = els.searchInput.value.trim().toLowerCase();
+
+        filtered = VOCAB.filter(function (v) {
+          if (lesson !== "ALL" && v.l !== lesson) return false;
+          if (st === "KNOWN" && !state.known[v.id]) return false;
+          if (st === "REVIEW" && state.known[v.id]) return false;
+          if (st === "STAR" && !state.star[v.id]) return false;
+          if (q) {
+            const hay = (v.w + " " + v.k + " " + v.e + " " + v.x + " " + v.xk).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        cardIndex = 0;
+        updateSummary();
+        renderCard();
+        renderList();
+      }
+
+      function updateSummary() {
+        const total = VOCAB.length;
+        const knownCount = Object.keys(state.known).filter(function (k) { return state.known[k]; }).length;
+        const starCount = Object.keys(state.star).filter(function (k) { return state.star[k]; }).length;
+        els.progressSummary.textContent =
+          "현재 조건: " + filtered.length + "개 | 전체 학습 현황: 외웠음 " + knownCount + "/" + total + "개, 즐겨찾기 " + starCount + "개";
+      }
+
+      function renderCard() {
+        if (filtered.length === 0) {
+          els.cardEmpty.hidden = false;
+          els.cardBody.hidden = true;
+          return;
+        }
+        els.cardEmpty.hidden = true;
+        els.cardBody.hidden = false;
+
+        if (cardIndex >= filtered.length) cardIndex = 0;
+        if (cardIndex < 0) cardIndex = filtered.length - 1;
+        const v = filtered[cardIndex];
+
+        els.cardBadges.innerHTML = "";
+        const bPos = document.createElement("span");
+        bPos.className = "badge";
+        bPos.textContent = lessonLabel(v.l) + " " + v.n + "번 (" + (cardIndex + 1) + "/" + filtered.length + ")";
+        els.cardBadges.appendChild(bPos);
+
+        if (state.known[v.id]) {
+          const b = document.createElement("span");
+          b.className = "badge";
+          b.textContent = "외웠음";
+          els.cardBadges.appendChild(b);
+        } else if (state.review[v.id]) {
+          const b = document.createElement("span");
+          b.className = "badge";
+          b.textContent = "다시 보기";
+          els.cardBadges.appendChild(b);
+        }
+        if (state.star[v.id]) {
+          const b = document.createElement("span");
+          b.className = "badge";
+          b.textContent = "즐겨찾기";
+          els.cardBadges.appendChild(b);
+        }
+
+        els.cardWord.textContent = v.w;
+        els.cardKor.textContent = v.k;
+        els.cardEng.textContent = v.e;
+        els.cardEx.textContent = v.x;
+        els.cardExKor.textContent = v.xk;
+
+        els.btnCardKnown.textContent = state.known[v.id] ? "외웠음 해제" : "외웠음 표시";
+        els.btnCardStar.textContent = state.star[v.id] ? "즐겨찾기 해제" : "즐겨찾기";
+      }
+
+      function setCardDetailOpen(open) {
+        els.cardDetail.hidden = !open;
+        els.btnCardToggle.setAttribute("aria-expanded", String(open));
+        els.btnCardToggle.textContent = open ? "뜻·예문 숨기기" : "뜻·예문 보기";
+      }
+
+      function renderList(activeId) {
+        els.vocabList.innerHTML = "";
+        if (filtered.length === 0) {
+          const li = document.createElement("li");
+          li.className = "vocab-item";
+          li.textContent = "현재 조건에 맞는 단어가 없습니다.";
+          els.vocabList.appendChild(li);
+          return;
+        }
+        filtered.forEach(function (v, idx) {
+          const li = document.createElement("li");
+          li.className = "vocab-item" + (activeId === v.id ? " is-active" : "");
+          li.id = "item-" + v.id;
+
+          const head = document.createElement("strong");
+          head.textContent = (idx + 1) + ". " + v.w + " (" + lessonLabel(v.l) + " " + v.n + "번)";
+          li.appendChild(head);
+
+          if (state.known[v.id]) {
+            const b = document.createElement("span");
+            b.className = "badge";
+            b.style.marginLeft = "8px";
+            b.textContent = "외웠음";
+            li.appendChild(b);
+          }
+
+          const body = document.createElement("div");
+          body.className = "multiline";
+          body.style.marginTop = "6px";
+          body.textContent = "뜻: " + v.k + "\n예문: " + v.x + "\n해석: " + v.xk;
+          li.appendChild(body);
+
+          const acts = document.createElement("div");
+          acts.className = "actions";
+
+          const bWord = document.createElement("button");
+          bWord.type = "button";
+          bWord.textContent = "단어 듣기";
+          bWord.addEventListener("click", function () {
+            speakSequence([{ text: v.w, lang: "en", file: "audio/" + v.id + "_w.mp3" }]);
+          });
+
+          const bAll = document.createElement("button");
+          bAll.type = "button";
+          bAll.textContent = "전체 듣기";
+          bAll.addEventListener("click", function () {
+            speakSequence([
+              { text: v.w, lang: "en", file: "audio/" + v.id + "_w.mp3" },
+              { text: v.k, lang: "ko", file: "audio/" + v.id + "_k.mp3" },
+              { text: v.x, lang: "en", file: "audio/" + v.id + "_x.mp3" },
+              { text: v.xk, lang: "ko", file: "audio/" + v.id + "_xk.mp3" }
+            ]);
+          });
+
+          const bKnown = document.createElement("button");
+          bKnown.type = "button";
+          bKnown.textContent = state.known[v.id] ? "외웠음 해제" : "외웠음";
+          bKnown.addEventListener("click", function () {
+            if (state.known[v.id]) delete state.known[v.id];
+            else { state.known[v.id] = true; delete state.review[v.id]; }
+            saveState(); updateSummary(); renderCard(); renderList();
+          });
+
+          acts.appendChild(bWord);
+          acts.appendChild(bAll);
+          acts.appendChild(bKnown);
+          li.appendChild(acts);
+          els.vocabList.appendChild(li);
+        });
+      }
+
+      async function runAutoPlay() {
+        if (filtered.length === 0) {
+          announce("연속으로 들을 단어가 없습니다.", "warn");
+          return;
+        }
+        stopAllAudio();
+        autoPlaying = true;
+        autoIndex = 0;
+        els.btnAutoStart.disabled = true;
+        els.btnAutoStop.disabled = false;
+        announce("연속 듣기를 시작했습니다. (" + filtered.length + "개)", "ok");
+
+        while (autoPlaying && autoIndex < filtered.length) {
+          const v = filtered[autoIndex];
+          renderList(v.id);
+          await speakOne(v.w, "en", "audio/" + v.id + "_w.mp3");
+          if (!autoPlaying) break;
+          if (els.chkAutoKor.checked) {
+            await waitMs(350);
+            await speakOne(v.k, "ko", "audio/" + v.id + "_k.mp3");
+            if (!autoPlaying) break;
+          }
+          if (els.chkAutoEx.checked) {
+            await waitMs(400);
+            await speakOne(v.x, "en", "audio/" + v.id + "_x.mp3");
+            if (!autoPlaying) break;
+          }
+          if (els.chkAutoExKor.checked) {
+            await waitMs(350);
+            await speakOne(v.xk, "ko", "audio/" + v.id + "_xk.mp3");
+            if (!autoPlaying) break;
+          }
+          autoIndex++;
+          await waitMs(650);
+        }
+
+        if (autoPlaying) {
+          autoPlaying = false;
+          els.btnAutoStart.disabled = false;
+          els.btnAutoStop.disabled = true;
+          announce("선택한 범위의 연속 듣기를 마쳤습니다.", "ok");
+        }
+      }
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function startQuiz(sourceItems) {
+        const pool = sourceItems || filtered;
+        if (pool.length < 4) {
+          announce("퀴즈를 만들려면 현재 범위에 최소 4개 이상의 단어가 필요합니다.", "warn");
+          return;
+        }
+        const shuffled = shuffle(pool);
+        const countVal = els.quizCount.value;
+        const limit = (sourceItems || countVal === "ALL") ? shuffled.length : Math.min(shuffled.length, parseInt(countVal, 10));
+        quizItems = shuffled.slice(0, limit);
+        quizIdx = 0;
+        quizScore = 0;
+        quizWrong = [];
+        els.quizArea.hidden = false;
+        els.quizResult.hidden = true;
+        els.btnQuizRetry.hidden = true;
+        renderQuizQuestion();
+      }
+
+      function renderQuizQuestion() {
+        const v = quizItems[quizIdx];
+        const type = els.quizType.value;
+        quizAnswered = false;
+        els.quizFeedback.hidden = true;
+        els.btnQuizNext.hidden = true;
+        els.quizProgress.textContent = "문항 " + (quizIdx + 1) + " / " + quizItems.length + " (현재 정답: " + quizScore + "개)";
+        els.quizQuestion.textContent = type === "eng-to-kor" ? v.w : v.k;
+
+        const others = shuffle(VOCAB.filter(function (x) { return x.id !== v.id; })).slice(0, 3);
+        const options = shuffle([v].concat(others));
+        els.quizOptions.innerHTML = "";
+
+        options.forEach(function (opt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-option";
+          btn.textContent = (i + 1) + "번. " + (type === "eng-to-kor" ? opt.k : opt.w);
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            const correct = opt.id === v.id;
+            if (correct) {
+              quizScore++;
+              els.quizFeedback.className = "status-box ok";
+              els.quizFeedback.textContent = "정답입니다! " + v.w + " : " + v.k;
+            } else {
+              quizWrong.push(v);
+              els.quizFeedback.className = "status-box warn";
+              els.quizFeedback.textContent = "오답입니다. 정답은 " + (type === "eng-to-kor" ? v.k : v.w) + " 입니다. (예문: " + v.x + ")";
+            }
+            els.quizFeedback.hidden = false;
+            els.btnQuizNext.hidden = false;
+            els.btnQuizNext.textContent = (quizIdx + 1 < quizItems.length) ? "다음 문제" : "결과 보기";
+            els.btnQuizNext.focus();
+          });
+          els.quizOptions.appendChild(btn);
+        });
+      }
+
+      function switchTab(idx) {
+        els.tabs.forEach(function (tab, i) {
+          const active = i === idx;
+          tab.setAttribute("aria-selected", String(active));
+          tab.tabIndex = active ? 0 : -1;
+          els.panels[i].hidden = !active;
+        });
+      }
+
+      els.tabs.forEach(function (tab, idx) {
+        tab.addEventListener("click", function () { switchTab(idx); });
+        tab.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight") { e.preventDefault(); const n = (idx + 1) % 3; switchTab(n); els.tabs[n].focus(); }
+          if (e.key === "ArrowLeft") { e.preventDefault(); const n = (idx + 2) % 3; switchTab(n); els.tabs[n].focus(); }
+        });
+      });
+
+      els.lessonSelect.addEventListener("change", applyFilter);
+      els.stateFilter.addEventListener("change", applyFilter);
+      els.searchInput.addEventListener("input", applyFilter);
+
+      document.getElementById("btn-card-speak-word").addEventListener("click", function () {
+        if (!filtered[cardIndex]) return;
+        const v = filtered[cardIndex];
+        speakSequence([{ text: v.w, lang: "en", file: "audio/" + v.id + "_w.mp3" }]);
+      });
+      document.getElementById("btn-card-speak-example").addEventListener("click", function () {
+        if (!filtered[cardIndex]) return;
+        const v = filtered[cardIndex];
+        speakSequence([{ text: v.x, lang: "en", file: "audio/" + v.id + "_x.mp3" }]);
+      });
+      document.getElementById("btn-card-speak-all").addEventListener("click", function () {
+        const v = filtered[cardIndex];
+        if (!v) return;
+        speakSequence([
+          { text: v.w, lang: "en", file: "audio/" + v.id + "_w.mp3" },
+          { text: v.k, lang: "ko", file: "audio/" + v.id + "_k.mp3" },
+          { text: v.x, lang: "en", file: "audio/" + v.id + "_x.mp3" },
+          { text: v.xk, lang: "ko", file: "audio/" + v.id + "_xk.mp3" }
+        ]);
+      });
+      els.btnCardToggle.addEventListener("click", function () {
+        setCardDetailOpen(els.cardDetail.hidden);
+      });
+      els.btnCardKnown.addEventListener("click", function () {
+        const v = filtered[cardIndex]; if (!v) return;
+        if (state.known[v.id]) { delete state.known[v.id]; announce(v.w + " 외웠음 표시를 해제했습니다.", "ok"); }
+        else { state.known[v.id] = true; delete state.review[v.id]; announce(v.w + " 외웠음으로 표시했습니다.", "ok"); }
+        saveState(); updateSummary(); renderCard(); renderList();
+      });
+      els.btnCardReview.addEventListener("click", function () {
+        const v = filtered[cardIndex]; if (!v) return;
+        state.review[v.id] = true; delete state.known[v.id];
+        saveState(); updateSummary(); renderCard(); renderList();
+        announce(v.w + " 다시 보기로 표시했습니다.", "ok");
+      });
+      els.btnCardStar.addEventListener("click", function () {
+        const v = filtered[cardIndex]; if (!v) return;
+        if (state.star[v.id]) { delete state.star[v.id]; announce(v.w + " 즐겨찾기를 해제했습니다.", "ok"); }
+        else { state.star[v.id] = true; announce(v.w + " 즐겨찾기에 추가했습니다.", "ok"); }
+        saveState(); updateSummary(); renderCard();
+      });
+      document.getElementById("btn-card-prev").addEventListener("click", function () {
+        cardIndex--; setCardDetailOpen(false); renderCard();
+      });
+      document.getElementById("btn-card-next").addEventListener("click", function () {
+        cardIndex++; setCardDetailOpen(false); renderCard();
+      });
+      document.getElementById("btn-card-shuffle").addEventListener("click", function () {
+        filtered = shuffle(filtered); cardIndex = 0; setCardDetailOpen(false); renderCard(); renderList();
+        announce("현재 단어 순서를 섞었습니다.", "ok");
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (els.panels[0].hidden || filtered.length === 0) return;
+        if (e.key === "1") { const v = filtered[cardIndex]; speakSequence([{ text: v.w, lang: "en", file: "audio/" + v.id + "_w.mp3" }]); }
+        else if (e.key === "2") { setCardDetailOpen(els.cardDetail.hidden); }
+        else if (e.key === "3") { const v = filtered[cardIndex]; speakSequence([{ text: v.x, lang: "en", file: "audio/" + v.id + "_x.mp3" }]); }
+        else if (e.key === "ArrowRight") { cardIndex++; setCardDetailOpen(false); renderCard(); }
+        else if (e.key === "ArrowLeft") { cardIndex--; setCardDetailOpen(false); renderCard(); }
+      });
+
+      els.btnAutoStart.addEventListener("click", runAutoPlay);
+      els.btnAutoStop.addEventListener("click", function () {
+        stopAllAudio();
+        announce("연속 듣기를 멈췄습니다.", "ok");
+      });
+
+      els.btnQuizStart.addEventListener("click", function () { startQuiz(null); });
+      els.btnQuizRetry.addEventListener("click", function () { startQuiz(quizWrong); });
+      document.getElementById("btn-quiz-speak").addEventListener("click", function () {
+        const v = quizItems[quizIdx]; if (!v) return;
+        if (els.quizType.value === "eng-to-kor") speakSequence([{ text: v.w, lang: "en", file: "audio/" + v.id + "_w.mp3" }]);
+        else speakSequence([{ text: v.k, lang: "ko", file: "audio/" + v.id + "_k.mp3" }]);
+      });
+      els.btnQuizNext.addEventListener("click", function () {
+        quizIdx++;
+        if (quizIdx < quizItems.length) {
+          renderQuizQuestion();
+        } else {
+          els.quizArea.hidden = true;
+          els.quizResult.hidden = false;
+          els.quizResult.textContent =
+            "퀴즈 완료! 총 " + quizItems.length + "문항 중 " + quizScore + "문항 정답입니다. (오답 " + quizWrong.length + "개)";
+          els.btnQuizRetry.hidden = quizWrong.length === 0;
+          announce(els.quizResult.textContent, "ok");
+        }
+      });
+
+      els.ttsEngine.addEventListener("change", function () { syncTtsUi(); saveTts(); });
+      els.ttsRate.addEventListener("change", saveTts);
+      els.googleEnVoice.addEventListener("change", saveTts);
+      els.googleKoVoice.addEventListener("change", saveTts);
+      els.googleApiKey.addEventListener("input", function () { if (els.chkSaveKey.checked) saveTts(); });
+      els.chkSaveKey.addEventListener("change", saveTts);
+      els.geminiModel.addEventListener("change", saveTts);
+      els.geminiEnVoice.addEventListener("change", saveTts);
+      els.geminiKoVoice.addEventListener("change", saveTts);
+      els.geminiStyle.addEventListener("change", saveTts);
+      els.geminiApiKey.addEventListener("input", function () { if (els.chkSaveGeminiKey.checked) saveTts(); });
+      els.chkSaveGeminiKey.addEventListener("change", saveTts);
+
+      document.getElementById("btn-test-voice").addEventListener("click", function () {
+        speakSequence([
+          { text: "character", lang: "en" },
+          { text: "등장인물", lang: "ko" }
+        ]);
+      });
+      document.getElementById("btn-stop-voice").addEventListener("click", function () {
+        stopAllAudio();
+        announce("소리를 멈췄습니다.", "ok");
+      });
+
+      document.getElementById("btn-reset-progress").addEventListener("click", function () {
+        state = { known: {}, review: {}, star: {} };
+        saveState();
+        applyFilter();
+        announce("학습 기록을 모두 초기화했습니다.", "ok");
+      });
+
+      populateGeminiVoices();
+      loadState();
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>
